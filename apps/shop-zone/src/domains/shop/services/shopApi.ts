@@ -1,4 +1,4 @@
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import { Category, Product, ProductFilterParams, ProductListResponse } from '../types';
 
 export const shopApi = {

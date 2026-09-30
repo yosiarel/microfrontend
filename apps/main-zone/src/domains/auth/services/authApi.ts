@@ -1,4 +1,4 @@
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import { LoginCredentials, RegisterCredentials, AuthResponse } from '../types';
 
 export const authApi = {

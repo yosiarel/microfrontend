@@ -1,6 +1,6 @@
-import { Header } from '@cheerfully/shared/components/layout/Header';
-import { Footer } from '@cheerfully/shared/components/layout/Footer';
-import { FloatingWhatsApp } from '@cheerfully/shared/components/ui/FloatingWhatsApp/FloatingWhatsApp';
+import { Header } from '@/shared/components/layout/Header';
+import { Footer } from '@/shared/components/layout/Footer';
+import { FloatingWhatsApp } from '@/shared/components/ui/FloatingWhatsApp/FloatingWhatsApp';
 import { WishlistSync } from '@/domains/shop';
 
 export default function PublicLayout({

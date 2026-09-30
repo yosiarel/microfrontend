@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LottieAnimation } from '@cheerfully/shared/components/ui/LottieAnimation/LottieAnimation';
+import { LottieAnimation } from '@/shared/components/ui/LottieAnimation/LottieAnimation';
 import styles from './NotFoundView.module.css';
 
 export interface NotFoundViewCopy {

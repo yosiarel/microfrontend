@@ -1,5 +1,5 @@
-import { api } from '@cheerfully/shared/lib/api';
-import type { User } from '@cheerfully/shared/types/user';
+import { api } from '@/shared/lib/api';
+import type { User } from '@/shared/types/user';
 import { Address, CustomerOrder } from '../types';
 
 export const userApi = {

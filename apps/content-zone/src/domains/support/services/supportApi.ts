@@ -1,4 +1,4 @@
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import { SupportMessage, SupportMessageStatus } from '../types';
 
 export const supportApi = {

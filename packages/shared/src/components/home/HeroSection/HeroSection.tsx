@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { ShoppingBag, Sparkles, ArrowRight } from 'lucide-react';
+import { ShoppingBag, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Particles } from '@cheerfully/shared/components/ui/Particles/Particles';
+import { Particles } from '@/shared/components/ui/Particles/Particles';
 import styles from './HeroSection.module.css';
 
 const BEAD_COLORS = ['#E8A0BF', '#B4D4EE', '#FFD966', '#B5EAD7', '#C3AED6'];

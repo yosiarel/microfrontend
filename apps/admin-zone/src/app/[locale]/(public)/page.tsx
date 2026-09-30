@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { HomeSwitch } from "@cheerfully/shared/components/home/HomeSwitch";
+import { HomeSwitch } from "@/shared/components/home/HomeSwitch";
 
 export default async function Home({
   params,

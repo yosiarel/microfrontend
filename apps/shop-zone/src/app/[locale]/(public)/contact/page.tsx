@@ -6,9 +6,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
-import { formatCurrency } from '@cheerfully/shared/lib/formatters';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
-import { api } from '@cheerfully/shared/lib/api';
+import { swal } from '@/shared/lib/sweetalert';
+import { api } from '@/shared/lib/api';
 import styles from './ContactPage.module.css';
 
 const contactSchema = z.object({
@@ -49,8 +48,9 @@ export default function ContactPage() {
         t('success')
       );
       reset();
-    } catch (err: any) {
-      swal.error('Gagal Mengirim Pesan', err.message || 'Terjadi kesalahan pada server.');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Terjadi kesalahan pada server.';
+      swal.error('Gagal Mengirim Pesan', message);
     } finally {
       setIsSubmitting(false);
     }

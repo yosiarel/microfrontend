@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Check, ImagePlus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -11,7 +12,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { operationsApi } from '@/domains/operations';
 import { useAuthStore } from '@/domains/auth';
 import { Category, shopApi } from '@/domains/shop';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { swal } from '@/shared/lib/sweetalert';
 import styles from './ProductEditorPage.module.css';
 
 const isFileLike = (value: unknown): value is File => {
@@ -76,7 +77,15 @@ function ImagePreview({ file, index, alt, removeLabel, onRemove }: ImagePreviewP
 
   return (
     <figure className={styles.imagePreview}>
-      {previewUrl ? <img src={previewUrl} alt={`${alt} ${index + 1}`} /> : <div className={styles.imageLoading} />}
+      {previewUrl ? (
+        <Image
+          src={previewUrl}
+          alt={`${alt} ${index + 1}`}
+          width={300}
+          height={300}
+          unoptimized
+        />
+      ) : <div className={styles.imageLoading} />}
       <figcaption>
         <span>{index === 0 ? 'Cover' : `#${index + 1}`}</span>
         <button type="button" onClick={onRemove} aria-label={`${removeLabel} ${file.name}`}>

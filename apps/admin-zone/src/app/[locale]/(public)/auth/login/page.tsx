@@ -8,9 +8,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { swal } from '@/shared/lib/sweetalert';
 import { authApi, useAuthStore } from '@/domains/auth';
-import { isAdminRole } from '@cheerfully/shared/lib/rbac';
+import { isAdminRole } from '@/shared/lib/rbac';
 import styles from './LoginPage.module.css';
 
 const loginSchema = z.object({

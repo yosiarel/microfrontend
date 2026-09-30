@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Sparkles } from 'lucide-react';
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import styles from './NewArrivals.module.css';
 
 interface Product {
@@ -84,10 +85,12 @@ export function NewArrivals() {
                 >
                   <div className={styles.imageWrap}>
                     {product.images && product.images.length > 0 ? (
-                      <img
+                      <Image
                         src={product.images[0]}
                         alt={getName(product)}
                         className={styles.image}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         loading="lazy"
                       />
                     ) : (

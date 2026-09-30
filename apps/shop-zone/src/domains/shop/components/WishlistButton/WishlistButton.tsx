@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl';
 import { Product } from '../../types';
 import { wishlistApi } from '../../services/wishlistApi';
 import { useWishlistStore } from '../../store/wishlistStore';
-import { useAuthGate } from '@cheerfully/shared/hooks/useAuthGate';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { useAuthGate } from '@/shared/hooks/useAuthGate';
+import { swal } from '@/shared/lib/sweetalert';
 import styles from './WishlistButton.module.css';
 
 interface WishlistButtonProps {

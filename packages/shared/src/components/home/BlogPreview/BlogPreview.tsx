@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import styles from './BlogPreview.module.css';
 
 interface BlogPost {
@@ -98,10 +99,12 @@ export function BlogPreview() {
               >
                 <div className={styles.blogImageWrap}>
                   {post.coverImage ? (
-                    <img
+                    <Image
                       src={post.coverImage}
                       alt={getTitle(post)}
                       className={styles.blogImage}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       loading="lazy"
                     />
                   ) : (

@@ -1,6 +1,27 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
+import type { SessionRole } from "@cheerfully/shared/lib/rbac";
+
+interface AuthResponse {
+  success: boolean;
+  data: {
+    user: {
+      id: string;
+      name: string;
+      email: string;
+      avatar?: string | null;
+      role: SessionRole;
+    };
+    accessToken: string;
+  };
+}
+
+const authSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+
+if (!authSecret) {
+  throw new Error('AUTH_SECRET or NEXTAUTH_SECRET must be configured.');
+}
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -30,7 +51,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             }
           );
 
-          const data = await res.json();
+          const data = (await res.json()) as AuthResponse;
 
           if (!res.ok || !data.success) return null;
 
@@ -68,13 +89,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             }
           );
 
-          const data = await res.json();
+          const data = (await res.json()) as AuthResponse;
           if (!res.ok || !data.success) return false;
 
           // Attach backend data to the user object
-          (user as any).id = data.data.user.id;
-          (user as any).role = data.data.user.role;
-          (user as any).accessToken = data.data.accessToken;
+          user.id = data.data.user.id;
+          user.role = data.data.user.role;
+          user.accessToken = data.data.accessToken;
 
           return true;
         } catch {
@@ -87,16 +108,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.role = (user as any).role;
-        token.accessToken = (user as any).accessToken;
+        if (user.role) token.role = user.role;
+        if (user.accessToken) token.accessToken = user.accessToken;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        (session.user as any).role = token.role;
-        (session.user as any).accessToken = token.accessToken;
+        session.user.role = token.role as SessionRole;
+        session.user.accessToken = token.accessToken as string;
       }
       return session;
     },
@@ -109,5 +130,5 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     strategy: "jwt",
     maxAge: 7 * 24 * 60 * 60, // 7 days
   },
-  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "cheerfully-super-secret-key-change-in-prod",
+  secret: authSecret,
 });

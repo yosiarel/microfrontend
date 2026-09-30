@@ -8,7 +8,7 @@ import { signIn } from 'next-auth/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { swal } from '@/shared/lib/sweetalert';
 import { authApi, useAuthStore } from '@/domains/auth';
 import styles from './RegisterPage.module.css';
 
@@ -77,8 +77,9 @@ export default function RegisterPage() {
       );
 
       router.push(`/${locale}`);
-    } catch (err: any) {
-      swal.error('Gagal Mendaftar', err.message || 'Terjadi kesalahan saat pendaftaran.');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Terjadi kesalahan saat pendaftaran.';
+      swal.error('Gagal Mendaftar', message);
     } finally {
       setIsSubmitting(false);
     }

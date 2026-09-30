@@ -4,7 +4,7 @@ interface ApiOptions extends RequestInit {
   token?: string;
 }
 
-interface ApiResponse<T = any> {
+interface ApiResponse<T = unknown> {
   success: boolean;
   data: T;
   message: string;
@@ -16,7 +16,7 @@ interface ApiResponse<T = any> {
   };
 }
 
-async function request<T = any>(
+async function request<T = unknown>(
   endpoint: string,
   options: ApiOptions = {}
 ): Promise<ApiResponse<T>> {
@@ -52,9 +52,9 @@ async function request<T = any>(
 
 export class ApiError extends Error {
   status: number;
-  data: any;
+  data: unknown;
 
-  constructor(message: string, status: number, data?: any) {
+  constructor(message: string, status: number, data?: unknown) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -63,23 +63,23 @@ export class ApiError extends Error {
 }
 
 export const api = {
-  get: <T = any>(endpoint: string, options?: ApiOptions) =>
+  get: <T = unknown>(endpoint: string, options?: ApiOptions) =>
     request<T>(endpoint, { method: "GET", ...options }),
 
-  post: <T = any>(endpoint: string, body?: any, options?: ApiOptions) =>
+  post: <T = unknown>(endpoint: string, body?: unknown, options?: ApiOptions) =>
     request<T>(endpoint, {
       method: "POST",
       body: body instanceof FormData ? body : JSON.stringify(body),
       ...options,
     }),
 
-  put: <T = any>(endpoint: string, body?: any, options?: ApiOptions) =>
+  put: <T = unknown>(endpoint: string, body?: unknown, options?: ApiOptions) =>
     request<T>(endpoint, {
       method: "PUT",
       body: body instanceof FormData ? body : JSON.stringify(body),
       ...options,
     }),
 
-  delete: <T = any>(endpoint: string, options?: ApiOptions) =>
+  delete: <T = unknown>(endpoint: string, options?: ApiOptions) =>
     request<T>(endpoint, { method: "DELETE", ...options }),
 };

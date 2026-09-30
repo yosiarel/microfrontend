@@ -5,9 +5,19 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, ShoppingBag, Home } from 'lucide-react';
-import { formatCurrency } from '@cheerfully/shared/lib/formatters';
-import { api } from '@cheerfully/shared/lib/api';
+import { formatCurrency } from '@/shared/lib/formatters';
+import { api } from '@/shared/lib/api';
 import styles from './SuccessPage.module.css';
+
+interface OrderSummary {
+  paymentStatus: string;
+  status: string;
+  totalAmount: number | string;
+  shippingAddress?: {
+    fullName?: string | null;
+    phone?: string | null;
+  } | null;
+}
 
 function OrderSuccessContent() {
   const locale = useLocale();
@@ -15,16 +25,14 @@ function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get('orderNumber');
 
-  const [order, setOrder] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(Boolean(orderNumber));
+  const [order, setOrder] = useState<OrderSummary | null>(null);
 
   useEffect(() => {
     if (orderNumber) {
       api
-        .get(`/orders/number/${orderNumber}`)
+        .get<OrderSummary>(`/orders/number/${orderNumber}`)
         .then((res) => setOrder(res.data))
-        .catch(() => setOrder(null))
-        .finally(() => setIsLoading(false));
+        .catch(() => setOrder(null));
     }
   }, [orderNumber]);
 

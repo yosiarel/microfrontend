@@ -2,9 +2,10 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { Trash2, ArrowRight, ShoppingBag } from 'lucide-react';
-import { formatCurrency } from '@cheerfully/shared/lib/formatters';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import Image from 'next/image';
+import { Trash2, ArrowRight } from 'lucide-react';
+import { formatCurrency } from '@/shared/lib/formatters';
+import { swal } from '@/shared/lib/sweetalert';
 import { useCartStore } from '@/domains/shop/store/cartStore';
 import styles from './CartPage.module.css';
 
@@ -85,7 +86,13 @@ export default function CartPage() {
                 <div key={product.id} className={styles.itemCard}>
                   <div className={styles.itemImageWrapper}>
                     {hasValidImage ? (
-                      <img src={product.images[0]} alt={name} className={styles.itemImage} />
+                      <Image
+                        src={product.images[0]}
+                        alt={name}
+                        className={styles.itemImage}
+                        width={160}
+                        height={160}
+                      />
                     ) : (
                       <span className={styles.placeholderEmoji}>{fallbackEmoji}</span>
                     )}

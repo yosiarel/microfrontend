@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { User as UserIcon, Package, LogOut, ExternalLink } from 'lucide-react';
-import { formatCurrency, formatDate } from '@cheerfully/shared/lib/formatters';
+import { formatCurrency, formatDate } from '@/shared/lib/formatters';
 import { useAuthStore } from '@/domains/auth';
 import { userApi } from '@/domains/user';
 import type { CustomerOrder } from '@/domains/user';
@@ -13,7 +12,6 @@ import styles from '../ProfilePage.module.css';
 
 export default function OrderHistoryPage() {
   const locale = useLocale();
-  const router = useRouter();
   const t = useTranslations('profile');
 
   const { user, token, logout } = useAuthStore();

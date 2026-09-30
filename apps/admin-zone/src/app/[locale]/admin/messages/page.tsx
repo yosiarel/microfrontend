@@ -5,8 +5,8 @@ import { Mail, MessageCircle, Send, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SupportMessage, SupportMessageStatus, supportApi } from '@/domains/support';
 import { useAuthStore } from '@/domains/auth';
-import { formatDate } from '@cheerfully/shared/lib/formatters';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { formatDate } from '@/shared/lib/formatters';
+import { swal } from '@/shared/lib/sweetalert';
 import styles from './AdminMessagesPage.module.css';
 
 const statuses: Array<SupportMessageStatus | 'ALL'> = ['ALL', 'UNREAD', 'READ', 'REPLIED'];

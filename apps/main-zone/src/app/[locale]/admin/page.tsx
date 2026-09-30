@@ -33,7 +33,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatCurrency, formatDate } from '@cheerfully/shared/lib/formatters';
+import { formatCurrency, formatDate } from '@/shared/lib/formatters';
 import { adminApi, DashboardStats } from '@/domains/admin';
 import { useAuthStore } from '@/domains/auth';
 import styles from './AdminDashboard.module.css';

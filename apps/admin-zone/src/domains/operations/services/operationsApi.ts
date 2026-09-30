@@ -1,5 +1,5 @@
-import { api } from '@cheerfully/shared/lib/api';
-import { AdminProductPayload } from '../types';
+import { api } from '@/shared/lib/api';
+import { AdminOrder, AdminProductPayload } from '../types';
 
 export const operationsApi = {
   createProduct: async (payload: AdminProductPayload, token?: string) => {
@@ -30,7 +30,12 @@ export const operationsApi = {
 
     const queryString = searchParams.toString();
     const endpoint = `/orders/admin/all${queryString ? `?${queryString}` : ''}`;
-    return api.get(endpoint, token ? { token } : undefined);
+    return api.get<AdminOrder[]>(endpoint, token ? { token } : undefined);
+  },
+
+  getOrderById: async (id: string, token?: string) => {
+    const res = await api.get<AdminOrder>(`/orders/${id}`, token ? { token } : undefined);
+    return res.data;
   },
 
   updateOrderStatus: async (id: string, status: string, token?: string) => {

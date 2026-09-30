@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatDate } from '@cheerfully/shared/lib/formatters';
+import { formatDate } from '@/shared/lib/formatters';
 import { BlogPost, contentApi } from '@/domains/content';
 import styles from './BlogPage.module.css';
 
@@ -69,7 +70,13 @@ export default function BlogListingPage() {
                 <div key={post.id} className={styles.card}>
                   <Link href={`/${locale}/blog/${post.slug}`} className={styles.coverWrapper}>
                     {post.coverImage ? (
-                      <img src={post.coverImage} alt={title} className={styles.coverImg} />
+                      <Image
+                        src={post.coverImage}
+                        alt={title}
+                        className={styles.coverImg}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      />
                     ) : (
                       <span className={styles.placeholderEmoji}>📖</span>
                     )}

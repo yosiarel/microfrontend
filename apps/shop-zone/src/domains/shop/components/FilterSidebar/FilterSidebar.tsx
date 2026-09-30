@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { SlidersHorizontal, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import { Category, ProductFilterParams } from '../../types';
 import styles from './FilterSidebar.module.css';
 

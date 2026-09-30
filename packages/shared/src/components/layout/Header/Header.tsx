@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSession, signOut } from 'next-auth/react';
 import {
@@ -27,7 +27,7 @@ import {
 import styles from './Header.module.css';
 
 import { useCartStore } from '@/domains/shop/store/cartStore';
-import { isAdminRole } from '@cheerfully/shared/lib/rbac';
+import { isAdminRole } from '@/shared/lib/rbac';
 
 interface NavItem {
   label: string;
@@ -39,6 +39,7 @@ export function Header() {
   const t = useTranslations('common');
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const { data: session } = useSession();
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -100,7 +101,7 @@ export function Header() {
 
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
-    window.location.href = `/${newLocale}${pathWithoutLocale}`;
+    router.push(`/${newLocale}${pathWithoutLocale}`);
   };
 
   return (
@@ -219,7 +220,7 @@ export function Header() {
                   <div className={styles.userDropdownDivider} />
                   <button
                     className={`${styles.userDropdownLink} ${styles.danger}`}
-                    onClick={() => signOut({ callbackUrl: `/${locale}` })}
+                    onClick={() => signOut()}
                   >
                     <LogOut size={16} />
                     {t('nav.logout')}
@@ -276,7 +277,7 @@ export function Header() {
               <div className={styles.drawerFooter}>
                 <button
                   className={`${styles.drawerLink} ${styles.danger}`}
-                  onClick={() => signOut({ callbackUrl: `/${locale}` })}
+                  onClick={() => signOut()}
                   style={{ width: '100%' }}
                 >
                   <LogOut size={18} />

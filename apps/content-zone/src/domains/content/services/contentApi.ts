@@ -1,4 +1,4 @@
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import {
   AdminBlogPayload,
   AdminFAQ,
@@ -7,8 +7,15 @@ import {
   BlogPost,
 } from '../types';
 
+interface BlogPagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
 export const contentApi = {
-  getPosts: async (params?: BlogFilterParams): Promise<{ data: BlogPost[]; pagination: any }> => {
+  getPosts: async (params?: BlogFilterParams): Promise<{ data: BlogPost[]; pagination: BlogPagination }> => {
     const searchParams = new URLSearchParams();
     if (params?.category) searchParams.append('category', params.category);
     if (params?.search) searchParams.append('search', params.search);
@@ -37,7 +44,7 @@ export const contentApi = {
 
     const queryString = searchParams.toString();
     const endpoint = `/blog/admin/all${queryString ? `?${queryString}` : ''}`;
-    return api.get(endpoint, token ? { token } : undefined);
+    return api.get<BlogPost[]>(endpoint, token ? { token } : undefined);
   },
 
   createBlogPost: async (payload: AdminBlogPayload | FormData, token?: string) => {

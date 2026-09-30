@@ -1,4 +1,4 @@
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import { DashboardStats, AdminUser, CreateAdminUserPayload } from '../types';
 
 export const adminApi = {

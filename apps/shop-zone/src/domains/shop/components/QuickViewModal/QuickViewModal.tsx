@@ -2,16 +2,17 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { X, ShoppingBag, ArrowRight } from 'lucide-react';
-import { formatCurrency } from '@cheerfully/shared/lib/formatters';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { formatCurrency } from '@/shared/lib/formatters';
+import { swal } from '@/shared/lib/sweetalert';
 import { Product } from '../../types';
 import styles from './QuickViewModal.module.css';
 
 import { useCartStore } from '../../store/cartStore';
 import { WishlistButton } from '../WishlistButton/WishlistButton';
-import { useAuthGate } from '@cheerfully/shared/hooks/useAuthGate';
+import { useAuthGate } from '@/shared/hooks/useAuthGate';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -69,10 +70,13 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
 
         <div className={styles.imageCol}>
           {hasValidImage ? (
-            <img
+            <Image
               src={product.images[0]}
               alt={name}
               className={styles.image}
+              width={600}
+              height={600}
+              sizes="(min-width: 768px) 50vw, 100vw"
               onError={() => setImgError(true)}
             />
           ) : (

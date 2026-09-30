@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Package, Truck, CheckCircle2, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSession } from 'next-auth/react';
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import styles from './OrderStatus.module.css';
 
 interface Order {
@@ -44,10 +44,11 @@ export function OrderStatus() {
     }
 
     let cancelled = false;
+    const accessToken = session.user.accessToken;
 
     async function fetchOrders() {
       try {
-        const token = (session?.user as any)?.accessToken;
+        const token = accessToken;
         if (!token) return;
 
         const res = await api.get<{ orders: Order[] }>('/orders?limit=3&status=PENDING,PAID,PROCESSING,SHIPPED', {

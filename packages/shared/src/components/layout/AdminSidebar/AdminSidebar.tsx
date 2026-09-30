@@ -21,7 +21,7 @@ import {
   Home,
 } from 'lucide-react';
 import styles from './AdminSidebar.module.css';
-import { getRoleLabelKey, hasPermission, type Permission } from '@cheerfully/shared/lib/rbac';
+import { getRoleLabelKey, hasPermission, type Permission } from '@/shared/lib/rbac';
 
 interface AdminMenuItem {
   label: string;

@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { Plus, Trash2, Eye } from 'lucide-react';
-import { formatCurrency } from '@cheerfully/shared/lib/formatters';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { formatCurrency } from '@/shared/lib/formatters';
+import { swal } from '@/shared/lib/sweetalert';
 import { shopApi, Product } from '@/domains/shop';
 import { operationsApi } from '@/domains/operations';
 import { useAuthStore } from '@/domains/auth';
@@ -102,7 +103,13 @@ export default function AdminProductsPage() {
                           }}
                         >
                           {prod.images && prod.images.length > 0 ? (
-                            <img src={prod.images[0]} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            <Image
+                              src={prod.images[0]}
+                              alt={name}
+                              width={40}
+                              height={40}
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            />
                           ) : (
                             <span>✨</span>
                           )}

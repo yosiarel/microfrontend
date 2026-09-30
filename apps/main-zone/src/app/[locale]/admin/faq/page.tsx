@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AdminFAQ, contentApi } from '@/domains/content';
 import { useAuthStore } from '@/domains/auth';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { swal } from '@/shared/lib/sweetalert';
 import styles from './AdminFAQPage.module.css';
 
 const faqFormSchema = z.object({

@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { Html, Environment, ContactShadows, PresentationControls } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
@@ -24,7 +24,7 @@ const STORY_BEADS = [
 ] as const;
 
 // 3D Scene Component
-function SceneContent({ t, sectionRef }: { t: any, sectionRef: React.RefObject<HTMLDivElement | null> }) {
+function SceneContent({ t, sectionRef }: { t: (key: string) => string, sectionRef: React.RefObject<HTMLDivElement | null> }) {
   const tl = useRef<gsap.core.Timeline | null>(null);
 
   // 3D Refs
@@ -301,8 +301,6 @@ function SceneContent({ t, sectionRef }: { t: any, sectionRef: React.RefObject<H
   // Hover logic for beads during climax
   const handlePointerOver = (i: number) => {
     if (tl.current && tl.current.progress() > 0.75) {
-      document.body.style.cursor = 'pointer';
-      
       if (autoPlayIndexRef.current !== -1 && autoPlayIndexRef.current !== i) {
         hideCenterCard(autoPlayIndexRef.current);
       }
@@ -313,7 +311,6 @@ function SceneContent({ t, sectionRef }: { t: any, sectionRef: React.RefObject<H
 
   const handlePointerOut = (i: number) => {
     if (tl.current && tl.current.progress() > 0.75) {
-      document.body.style.cursor = 'default';
       if (activeHoverIndexRef.current === i) {
         activeHoverIndexRef.current = null;
       }

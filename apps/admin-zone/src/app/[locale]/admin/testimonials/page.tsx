@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import { Search, Star, Trash2, UserRound, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { AdminTestimonial, contentApi } from '@/domains/content';
 import { useAuthStore } from '@/domains/auth';
-import { formatDate } from '@cheerfully/shared/lib/formatters';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { formatDate } from '@/shared/lib/formatters';
+import { swal } from '@/shared/lib/sweetalert';
 import styles from './AdminTestimonialsPage.module.css';
 
 type StatusFilter = 'all' | 'visible' | 'withdrawn';
@@ -137,7 +138,7 @@ export default function AdminTestimonialsPage() {
               <article key={testimonial.id} className={styles.testimonialCard}>
                 <header className={styles.cardHeader}>
                   <div className={styles.authorInfo}>
-                    {testimonial.avatar ? <img src={testimonial.avatar} alt="" className={styles.avatar} /> : <span className={styles.avatarFallback}>{testimonial.name.slice(0, 1).toUpperCase()}</span>}
+                    {testimonial.avatar ? <Image src={testimonial.avatar} alt="" className={styles.avatar} width={48} height={48} /> : <span className={styles.avatarFallback}>{testimonial.name.slice(0, 1).toUpperCase()}</span>}
                     <div>
                       <strong>{testimonial.name}</strong>
                       <span>{formatDate(testimonial.createdAt)}</span>

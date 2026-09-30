@@ -4,8 +4,8 @@ import { useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
-import { isAdminRole } from '@cheerfully/shared/lib/rbac';
+import { swal } from '@/shared/lib/sweetalert';
+import { isAdminRole } from '@/shared/lib/rbac';
 
 export function useAuthGate() {
   const { data: session, status } = useSession();

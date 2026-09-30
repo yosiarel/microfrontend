@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { User as UserIcon, Package, LogOut } from 'lucide-react';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { swal } from '@/shared/lib/sweetalert';
 import { useAuthStore } from '@/domains/auth';
 import { userApi } from '@/domains/user';
 import styles from './ProfilePage.module.css';
@@ -49,8 +49,9 @@ export default function ProfilePage() {
       const updated = await userApi.updateProfile({ name, phone }, token);
       updateUser(updated);
       swal.toast('Profil berhasil diperbarui!', 'success');
-    } catch (err: any) {
-      swal.error('Gagal memperbarui profil', err.message || 'Terjadi kesalahan.');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Terjadi kesalahan.';
+      swal.error('Gagal memperbarui profil', message);
     } finally {
       setIsSubmitting(false);
     }

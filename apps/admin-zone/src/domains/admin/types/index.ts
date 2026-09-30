@@ -67,5 +67,5 @@ export interface CreateAdminUserPayload {
   role: UserRole;
 }
 
-import type { UserRole } from '@cheerfully/shared/lib/rbac';
+import type { UserRole } from '@/shared/lib/rbac';
 
