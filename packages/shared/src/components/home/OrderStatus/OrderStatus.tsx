@@ -19,7 +19,7 @@ interface Order {
 
 const STATUS_CONFIG: Record<string, { icon: typeof Package; color: string; label: string }> = {
   PENDING: { icon: Clock, color: '#FFD166', label: 'Menunggu Pembayaran' },
-  PAID: { icon: CheckCircle2, color: '#99DBB4', label: 'Dibayar' },
+  CONFIRMED: { icon: CheckCircle2, color: '#99DBB4', label: 'Dikonfirmasi' },
   PROCESSING: { icon: Package, color: '#B8C0FF', label: 'Diproses' },
   SHIPPED: { icon: Truck, color: '#E8A0BF', label: 'Dikirim' },
   DELIVERED: { icon: CheckCircle2, color: '#99DBB4', label: 'Sampai' },
@@ -51,7 +51,7 @@ export function OrderStatus() {
         const token = accessToken;
         if (!token) return;
 
-        const res = await api.get<{ orders: Order[] }>('/orders?limit=3&status=PENDING,PAID,PROCESSING,SHIPPED', {
+        const res = await api.get<{ orders: Order[] }>('/orders?limit=3&status=PENDING,CONFIRMED,PROCESSING,SHIPPED', {
           headers: { Authorization: `Bearer ${token}` },
         });
 

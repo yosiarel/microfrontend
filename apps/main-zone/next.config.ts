@@ -11,6 +11,20 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@cheerfully/shared'],
   async rewrites() {
     return [
+      // Zone static assets must be routed before application pages.
+      {
+        source: '/shop-zone/_next/:path*',
+        destination: `${SHOP_ZONE_URL}/shop-zone/_next/:path*`,
+      },
+      {
+        source: '/content-zone/_next/:path*',
+        destination: `${CONTENT_ZONE_URL}/content-zone/_next/:path*`,
+      },
+      {
+        source: '/admin-zone/_next/:path*',
+        destination: `${ADMIN_ZONE_URL}/admin-zone/_next/:path*`,
+      },
+
       // SHOP ZONE
       {
         source: '/:locale(en|id)/shop',

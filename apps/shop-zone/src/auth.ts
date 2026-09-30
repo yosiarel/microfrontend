@@ -18,16 +18,23 @@ interface AuthResponse {
 }
 
 const authSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 if (!authSecret) {
   throw new Error('AUTH_SECRET or NEXTAUTH_SECRET must be configured.');
+}
+if (!apiUrl) throw new Error('NEXT_PUBLIC_API_URL must be configured.');
+if (!googleClientId || !googleClientSecret) {
+  throw new Error('GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET must be configured.');
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      clientId: googleClientId,
+      clientSecret: googleClientSecret,
     }),
     CredentialsProvider({
       name: "credentials",
@@ -40,7 +47,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         try {
           const res = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
+            `${apiUrl}/auth/login`,
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -76,7 +83,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (account?.provider === "google") {
         try {
           const res = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/auth/google`,
+            `${apiUrl}/auth/google`,
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
