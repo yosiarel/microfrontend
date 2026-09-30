@@ -1,0 +1,405 @@
+.editorCard {
+  width: min(980px, 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xl);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary-hover);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.pageDescription {
+  max-width: 640px;
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8);
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.sectionHeading h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.sectionHeading p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.aiNotice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-alt);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.fieldGroup {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fieldLabel {
+  color: var(--color-text);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  outline: none;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.input {
+  min-height: 46px;
+  padding: 0 var(--space-4);
+}
+
+.textarea {
+  min-height: 100px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus,
+.editorShell:focus-within,
+.uploadField:focus-within {
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 0 0 3px rgba(216, 138, 173, 0.24);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.fieldError {
+  border-color: var(--color-error) !important;
+}
+
+.errorText {
+  color: #b53f4b;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.fieldHint {
+  color: var(--color-text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.editorShell {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border-light);
+  background: var(--color-surface-alt);
+}
+
+.toolbarButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.toolbarButton:hover,
+.toolbarButtonActive {
+  border-color: var(--color-border);
+  color: var(--color-primary-hover);
+  background: var(--color-surface);
+}
+
+.editorContent {
+  min-height: 190px;
+}
+
+.editorContent :global(.tiptap) {
+  min-height: 190px;
+  padding: var(--space-4);
+  color: var(--color-text);
+  outline: none;
+  line-height: 1.65;
+}
+
+.editorContent :global(.tiptap p) {
+  margin: 0 0 var(--space-3);
+}
+
+.editorContent :global(.tiptap h2),
+.editorContent :global(.tiptap h3) {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+}
+
+.editorContent :global(.tiptap ul),
+.editorContent :global(.tiptap ol) {
+  padding-left: var(--space-6);
+}
+
+.editorContent :global(.tiptap p.is-editor-empty:first-child::before) {
+  float: left;
+  height: 0;
+  color: var(--color-text-tertiary);
+  content: attr(data-placeholder);
+  pointer-events: none;
+}
+
+.uploadField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 46px;
+  overflow: hidden;
+  padding: 0 var(--space-4);
+  border: 1px dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-primary-hover);
+  background: var(--color-primary-light);
+  cursor: pointer;
+}
+
+.uploadField span {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.coverPreview {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.publishToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  align-self: end;
+  min-height: 46px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.publishToggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.checkboxVisual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: transparent;
+  background: var(--color-surface);
+}
+
+.publishToggle input:checked + .checkboxVisual {
+  border-color: var(--color-primary-hover);
+  color: white;
+  background: var(--color-primary-hover);
+}
+
+.publishToggle input:focus-visible + .checkboxVisual {
+  outline: 3px solid rgba(216, 138, 173, 0.45);
+  outline-offset: 2px;
+}
+
+.publishToggle strong,
+.publishToggle small {
+  display: block;
+}
+
+.publishToggle strong {
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+.publishToggle small {
+  margin-top: 3px;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.submitError {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #efb3b9;
+  border-radius: var(--radius-md);
+  color: #9c2734;
+  background: var(--color-error-light);
+  font-size: 0.86rem;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 46px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--duration-fast), background var(--duration-fast), border-color var(--duration-fast);
+}
+
+.primaryButton {
+  border: 1px solid var(--color-primary-hover);
+  color: white;
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-clay-sm);
+}
+
+.primaryButton:hover {
+  transform: translateY(-1px);
+  background: #c4779b;
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.secondaryButton:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.toolbarButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 767px) {
+  .editorCard {
+    border-radius: var(--radius-lg);
+  }
+
+  .pageHeader,
+  .form {
+    padding: var(--space-5);
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}

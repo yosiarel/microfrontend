@@ -1,0 +1,3 @@
+module.exports=[23264,a=>{"use strict";a.s(["AdminSidebar",()=>b]);let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call AdminSidebar() from the server but AdminSidebar is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/packages/shared/src/components/layout/AdminSidebar/AdminSidebar.tsx","AdminSidebar")},35115,a=>{"use strict";var b=a.i(23264);a.n(b)},68209,a=>{"use strict";var b=a.i(7997),c=a.i(35115);a.s(["default",0,function({children:a}){return(0,b.jsx)(c.AdminSidebar,{children:a})}],68209)},97001,function(a){a.n(a.i(68209))}];
+
+//# sourceMappingURL=_0ov68c2._.js.map
