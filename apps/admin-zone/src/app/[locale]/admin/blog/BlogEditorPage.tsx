@@ -19,8 +19,8 @@ import {
 } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
-import { contentApi } from '@/domains/content';
-import { swal } from '@/shared/lib/sweetalert';
+import { contentApi } from '@cheerfully/domains/content';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
 import styles from './BlogEditorPage.module.css';
 
 const stripHtml = (value: string) => value.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();

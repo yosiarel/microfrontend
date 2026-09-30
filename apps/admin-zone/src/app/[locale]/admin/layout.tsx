@@ -1,4 +1,4 @@
-import { AdminSidebar } from '@/shared/components/layout/AdminSidebar';
+import { AdminSidebar } from '@cheerfully/shared/components/layout/AdminSidebar';
 
 export default function AdminLayout({
   children,

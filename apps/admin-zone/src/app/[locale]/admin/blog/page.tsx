@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Plus, Trash2, Eye } from 'lucide-react';
-import { formatDate } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
-import { BlogPost, contentApi } from '@/domains/content';
-import { useAuthStore } from '@/domains/auth';
+import { formatDate } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { BlogPost, contentApi } from '@cheerfully/domains/content';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import styles from './AdminBlogPage.module.css';
 
 export default function AdminBlogPage() {

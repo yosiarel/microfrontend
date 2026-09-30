@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown } from 'lucide-react';
-import { api } from '@/shared/lib/api';
+import { api } from '@cheerfully/shared/lib/api';
 import styles from './FaqPage.module.css';
 
 interface FAQItem {

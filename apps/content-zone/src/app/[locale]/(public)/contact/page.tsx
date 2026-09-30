@@ -6,8 +6,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
-import { swal } from '@/shared/lib/sweetalert';
-import { api } from '@/shared/lib/api';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { api } from '@cheerfully/shared/lib/api';
 import styles from './ContactPage.module.css';
 
 const contactSchema = z.object({

@@ -7,10 +7,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { adminApi, AdminUser } from '@/domains/admin';
-import { useAuthStore } from '@/domains/auth';
-import { formatDate } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
+import { adminApi, AdminUser } from '@cheerfully/domains/admin';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { formatDate } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
 import styles from './AdminUsersPage.module.css';
 
 const PAGE_LIMIT = 20;

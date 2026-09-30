@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
 import { ShoppingBag, Package, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';

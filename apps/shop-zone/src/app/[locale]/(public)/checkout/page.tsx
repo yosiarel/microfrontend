@@ -1,5 +1,7 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -9,11 +11,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { QrCode, MapPin, Upload, CheckCircle } from 'lucide-react';
-import { formatCurrency } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
-import { api } from '@/shared/lib/api';
-import { useCartStore } from '@/domains/shop/store/cartStore';
-import { isAdminRole } from '@/shared/lib/rbac';
+import { formatCurrency } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { api } from '@cheerfully/shared/lib/api';
+import { useCartStore } from '@cheerfully/shared/state/cartStore';
+import { isAdminRole } from '@cheerfully/shared/lib/rbac';
 import styles from './CheckoutPage.module.css';
 
 const checkoutSchema = z.object({
@@ -140,7 +142,7 @@ export default function CheckoutPage() {
       );
 
       clearCart();
-      router.push(`/${locale}/checkout/success?orderNumber=${createdOrder.orderNumber}`);
+      navigateByZone(router, `/${locale}/checkout/success?orderNumber=${createdOrder.orderNumber}`);
     } catch (error: unknown) {
       if (createdOrderId) {
         try {
@@ -165,7 +167,7 @@ export default function CheckoutPage() {
             type="button"
             className={styles.confirmBtn}
             style={{ width: 'auto', margin: '0 auto' }}
-            onClick={() => router.push(`/${locale}/shop`)}
+            onClick={() => navigateByZone(router, `/${locale}/shop`)}
           >
             Mulai Belanja
           </button>
@@ -184,7 +186,7 @@ export default function CheckoutPage() {
             type="button"
             className={styles.confirmBtn}
             style={{ width: 'auto', margin: '0 auto' }}
-            onClick={() => router.push(`/${locale}/shop`)}
+            onClick={() => navigateByZone(router, `/${locale}/shop`)}
           >
             {t('backToShop')}
           </button>

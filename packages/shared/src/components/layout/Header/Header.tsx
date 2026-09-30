@@ -1,8 +1,10 @@
 'use client';
 
+import { navigateByZone } from '@/shared/components/navigation/ZoneAwareLink';
+
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSession, signOut } from 'next-auth/react';
@@ -26,7 +28,7 @@ import {
 } from 'lucide-react';
 import styles from './Header.module.css';
 
-import { useCartStore } from '@/domains/shop/store/cartStore';
+import { useCartStore } from '@/shared/state/cartStore';
 import { isAdminRole } from '@/shared/lib/rbac';
 
 interface NavItem {
@@ -101,7 +103,7 @@ export function Header() {
 
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
-    router.push(`/${newLocale}${pathWithoutLocale}`);
+    navigateByZone(router, `/${newLocale}${pathWithoutLocale}`);
   };
 
   return (
@@ -152,13 +154,13 @@ export function Header() {
                   className={`${styles.langOption} ${locale === 'id' ? styles.activeLang : ''}`}
                   onClick={() => { switchLocale('id'); setIsLangOpen(false); }}
                 >
-                  🇮🇩 {t('language.id')}
+                  ID {t('language.id')}
                 </button>
                 <button
                   className={`${styles.langOption} ${locale === 'en' ? styles.activeLang : ''}`}
                   onClick={() => { switchLocale('en'); setIsLangOpen(false); }}
                 >
-                  🇬🇧 {t('language.en')}
+                  EN {t('language.en')}
                 </button>
               </div>
             )}

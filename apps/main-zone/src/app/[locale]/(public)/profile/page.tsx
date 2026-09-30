@@ -1,13 +1,15 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { User as UserIcon, Package, LogOut } from 'lucide-react';
-import { swal } from '@/shared/lib/sweetalert';
-import { useAuthStore } from '@/domains/auth';
-import { userApi } from '@/domains/user';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { userApi } from '@cheerfully/domains/user';
 import styles from './ProfilePage.module.css';
 
 export default function ProfilePage() {
@@ -62,7 +64,7 @@ export default function ProfilePage() {
       if (res.isConfirmed) {
         logout();
         swal.toast('Berhasil keluar', 'info');
-        router.push(`/${locale}`);
+        navigateByZone(router, `/${locale}`);
       }
     });
   };

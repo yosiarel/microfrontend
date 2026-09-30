@@ -4,9 +4,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Trash2, ArrowRight } from 'lucide-react';
-import { formatCurrency } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
-import { useCartStore } from '@/domains/shop/store/cartStore';
+import { formatCurrency } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { useCartStore } from '@cheerfully/shared/state/cartStore';
 import styles from './CartPage.module.css';
 
 const CATEGORY_EMOJIS: Record<string, string> = {

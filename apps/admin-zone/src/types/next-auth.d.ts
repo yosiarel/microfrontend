@@ -1,6 +1,6 @@
 import "next-auth";
 import { DefaultSession } from "next-auth";
-import type { SessionRole } from "@/shared/lib/rbac";
+import type { SessionRole } from "@cheerfully/shared/lib/rbac";
 
 declare module "next-auth" {
   interface Session {

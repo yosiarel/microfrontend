@@ -29,7 +29,9 @@
       ],
       "@/shared/*": ["../../packages/shared/src/*"],
       "@cheerfully/shared/*": ["../../packages/shared/src/*"],
-      "@cheerfully/shared": ["../../packages/shared/src"]
+      "@cheerfully/shared": ["../../packages/shared/src"],
+      "@cheerfully/domains/*": ["../../packages/domains/src/*"],
+      "@cheerfully/domains": ["../../packages/domains/src"]
     }
   },
   "include": [

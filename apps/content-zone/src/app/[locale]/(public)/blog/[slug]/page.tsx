@@ -1,12 +1,12 @@
 'use client';
 
 import { use, useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronRight, ArrowLeft } from 'lucide-react';
-import { formatDate } from '@/shared/lib/formatters';
-import { BlogPost, contentApi } from '@/domains/content';
+import { formatDate } from '@cheerfully/shared/lib/formatters';
+import { BlogPost, contentApi } from '@cheerfully/domains/content';
 import styles from './BlogDetailPage.module.css';
 
 interface BlogDetailPageProps {

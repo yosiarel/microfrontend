@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import styles from './HeroParallax.module.css';
 
 export interface Product {

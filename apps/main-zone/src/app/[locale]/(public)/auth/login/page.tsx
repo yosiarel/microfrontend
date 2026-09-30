@@ -1,16 +1,19 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { Suspense, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { swal } from '@/shared/lib/sweetalert';
-import { authApi, useAuthStore } from '@/domains/auth';
-import { isAdminRole } from '@/shared/lib/rbac';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { authApi } from '@cheerfully/domains/auth';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { isAdminRole } from '@cheerfully/shared/lib/rbac';
 import styles from './LoginPage.module.css';
 
 const loginSchema = z.object({
@@ -73,11 +76,11 @@ function LoginForm() {
 
       const callbackUrl = searchParams.get('callbackUrl');
       if (callbackUrl?.startsWith('/')) {
-        router.push(callbackUrl);
+        navigateByZone(router, callbackUrl);
       } else if (isAdminRole(res.user.role)) {
-        router.push(`/${locale}/admin`);
+        navigateByZone(router, `/${locale}/admin`);
       } else {
-        router.push(`/${locale}`);
+        navigateByZone(router, `/${locale}`);
       }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Email atau password salah.';

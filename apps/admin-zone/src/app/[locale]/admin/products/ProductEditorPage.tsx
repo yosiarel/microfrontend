@@ -1,7 +1,9 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Check, ImagePlus, X } from 'lucide-react';
@@ -9,10 +11,10 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { operationsApi } from '@/domains/operations';
-import { useAuthStore } from '@/domains/auth';
-import { Category, shopApi } from '@/domains/shop';
-import { swal } from '@/shared/lib/sweetalert';
+import { operationsApi } from '@cheerfully/domains/operations';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { Category, shopApi } from '@cheerfully/domains/shop';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
 import styles from './ProductEditorPage.module.css';
 
 const isFileLike = (value: unknown): value is File => {
@@ -217,7 +219,7 @@ export function ProductEditorPage() {
       );
 
       await swal.success(t('successTitle'), t('successMessage'));
-      router.push(`/${locale}/admin/products`);
+      navigateByZone(router, `/${locale}/admin/products`);
     } catch (error) {
       setSubmitStatus('');
       setSubmitError(error instanceof Error ? error.message : t('genericError'));
@@ -400,7 +402,7 @@ export function ProductEditorPage() {
           {submitStatus && <p className={styles.submitStatus} role="status">{submitStatus}</p>}
 
           <div className={styles.formActions}>
-            <button type="button" className={styles.secondaryButton} onClick={() => router.push(`/${locale}/admin/products`)} disabled={isSubmitting}>{t('cancel')}</button>
+            <button type="button" className={styles.secondaryButton} onClick={() => navigateByZone(router, `/${locale}/admin/products`)} disabled={isSubmitting}>{t('cancel')}</button>
             <button type="submit" className={styles.primaryButton} disabled={isSubmitting || categoriesLoading}>
               {isSubmitting ? t('saving') : t('save')}
             </button>

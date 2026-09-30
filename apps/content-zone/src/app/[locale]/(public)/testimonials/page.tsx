@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Star, MessageSquarePlus } from 'lucide-react';
-import { swal } from '@/shared/lib/sweetalert';
-import { api } from '@/shared/lib/api';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { api } from '@cheerfully/shared/lib/api';
 import styles from './TestimonialsPage.module.css';
 
 interface TestimonialItem {

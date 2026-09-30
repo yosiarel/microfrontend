@@ -1,12 +1,12 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, ShoppingBag, Home } from 'lucide-react';
-import { formatCurrency } from '@/shared/lib/formatters';
-import { api } from '@/shared/lib/api';
+import { formatCurrency } from '@cheerfully/shared/lib/formatters';
+import { api } from '@cheerfully/shared/lib/api';
 import styles from './SuccessPage.module.css';
 
 interface OrderSummary {

@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { ExternalLink, X } from 'lucide-react';
-import { formatCurrency, formatDate } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
-import { operationsApi } from '@/domains/operations';
-import type { AdminOrder } from '@/domains/operations/types';
-import { useAuthStore } from '@/domains/auth';
+import { formatCurrency, formatDate } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { operationsApi } from '@cheerfully/domains/operations';
+import type { AdminOrder } from '@cheerfully/domains/operations/types';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import styles from './AdminOrdersPage.module.css';
 
 interface OrderFilters {

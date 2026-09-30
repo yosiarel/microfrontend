@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
-import { AuthProvider } from "@/shared/components/providers/AuthProvider";
+import { AuthProvider } from "@cheerfully/shared/components/providers/AuthProvider";
 
 export const metadata: Metadata = {
   title: "Cheerfully — Kerajinan Manik-Manik Handmade",

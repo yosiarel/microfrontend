@@ -1,15 +1,18 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { signIn } from 'next-auth/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { swal } from '@/shared/lib/sweetalert';
-import { authApi, useAuthStore } from '@/domains/auth';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { authApi } from '@cheerfully/domains/auth';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import styles from './RegisterPage.module.css';
 
 const registerSchema = z
@@ -76,7 +79,7 @@ export default function RegisterPage() {
         locale === 'id' ? `Selamat datang di Cheerfully, ${res.user.name}!` : `Welcome to Cheerfully, ${res.user.name}!`
       );
 
-      router.push(`/${locale}`);
+      navigateByZone(router, `/${locale}`);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Terjadi kesalahan saat pendaftaran.';
       swal.error('Gagal Mendaftar', message);

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import { LottieAnimation } from '@/shared/components/ui/LottieAnimation/LottieAnimation';
 import styles from './NotFoundView.module.css';
 

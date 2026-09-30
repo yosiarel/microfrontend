@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { FileText, Mail, ShoppingBag } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import styles from './TermsPage.module.css';

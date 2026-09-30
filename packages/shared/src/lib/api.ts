@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const API_BASE_URL = (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_API_URL) ? process.env.NEXT_PUBLIC_API_URL : "http://localhost:5000/api";
 
 interface ApiOptions extends RequestInit {
   token?: string;
@@ -36,18 +36,28 @@ async function request<T = unknown>(
     delete headers["Content-Type"];
   }
 
-  const res = await fetch(`${API_BASE_URL}${endpoint}`, {
-    headers,
-    ...rest,
-  });
+  try {
+    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+      headers,
+      ...rest,
+    });
 
-  const data = await res.json();
+    const data = await res.json();
 
-  if (!res.ok) {
-    throw new ApiError(data.message || "Something went wrong", res.status, data);
+    if (!res.ok) {
+      throw new ApiError(data.message || "Something went wrong", res.status, data);
+    }
+
+    return data;
+  } catch (error) {
+    // Non-blocking replacement for the alert() that used to freeze the tab on
+    // every failed request. An ApiError is an expected HTTP response, not a
+    // transport failure, so only network-level failures get logged.
+    if (!(error instanceof ApiError)) {
+      console.error(`[api] request failed: ${API_BASE_URL}${endpoint}`, error);
+    }
+    throw error;
   }
-
-  return data;
 }
 
 export class ApiError extends Error {

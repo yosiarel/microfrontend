@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
 import { Package, Truck, CheckCircle2, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';

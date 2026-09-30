@@ -1,21 +1,23 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useEffect, useState, use } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { ShoppingBag, CreditCard, ChevronRight } from 'lucide-react';
-import { formatCurrency } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
+import { formatCurrency } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
 import {
   shopApi,
   Product,
   ProductCard,
-  useCartStore,
   WishlistButton,
-} from '@/domains/shop';
-import { useAuthGate } from '@/shared/hooks/useAuthGate';
+} from '@cheerfully/domains/shop';
+import { useCartStore } from '@cheerfully/shared/state/cartStore';
+import { useAuthGate } from '@cheerfully/shared/hooks/useAuthGate';
 import styles from './ProductDetailPage.module.css';
 
 interface ProductDetailPageProps {
@@ -116,7 +118,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
   const handleBuyNow = () => {
     void runWhenCustomer(() => {
       useCartStore.getState().addItem(product, qty);
-      router.push(`/${locale}/cart`);
+      navigateByZone(router, `/${locale}/cart`);
     });
   };
 

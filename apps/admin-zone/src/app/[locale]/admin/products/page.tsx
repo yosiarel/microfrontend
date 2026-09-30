@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useLocale } from 'next-intl';
 import { Plus, Trash2, Eye } from 'lucide-react';
-import { formatCurrency } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
-import { shopApi, Product } from '@/domains/shop';
-import { operationsApi } from '@/domains/operations';
-import { useAuthStore } from '@/domains/auth';
+import { formatCurrency } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
+import { shopApi, Product } from '@cheerfully/domains/shop';
+import { operationsApi } from '@cheerfully/domains/operations';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import { useTranslations } from 'next-intl';
 import styles from './AdminProductsPage.module.css';
 

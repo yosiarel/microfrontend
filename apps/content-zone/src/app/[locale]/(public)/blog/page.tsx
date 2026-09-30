@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatDate } from '@/shared/lib/formatters';
-import { BlogPost, contentApi } from '@/domains/content';
+import { BlogPost, contentApi } from '@cheerfully/domains/content';
 import styles from './BlogPage.module.css';
 
 const CATEGORIES = ['Semua', 'Tips & Tricks', 'Trend & Style', 'Behind The Scenes'];

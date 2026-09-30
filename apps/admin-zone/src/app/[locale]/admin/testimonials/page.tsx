@@ -4,10 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { Search, Star, Trash2, UserRound, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { AdminTestimonial, contentApi } from '@/domains/content';
-import { useAuthStore } from '@/domains/auth';
-import { formatDate } from '@/shared/lib/formatters';
-import { swal } from '@/shared/lib/sweetalert';
+import { AdminTestimonial, contentApi } from '@cheerfully/domains/content';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { formatDate } from '@cheerfully/shared/lib/formatters';
+import { swal } from '@cheerfully/shared/lib/sweetalert';
 import styles from './AdminTestimonialsPage.module.css';
 
 type StatusFilter = 'all' | 'visible' | 'withdrawn';

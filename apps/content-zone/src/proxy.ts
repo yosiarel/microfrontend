@@ -3,10 +3,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from './auth';
 import { locales, defaultLocale } from './i18n/config';
 import { hasPermission, isAdminRole, type Permission } from '@cheerfully/shared/lib/rbac';
+import { resolveZoneOrigin } from '@cheerfully/shared/lib/zones';
+import { isOwnedByZone } from '@cheerfully/shared/lib/zone-routes';
 
 const intlMiddleware = createMiddleware({ locales, defaultLocale, localePrefix: 'always' });
-const MAIN_ZONE_URL = process.env.MAIN_ZONE_URL ?? 'http://localhost:3000';
-const ownedRoutes = ['/blog', '/faq', '/contact', '/testimonials'];
+const MAIN_ZONE_URL = resolveZoneOrigin('main');
 const protectedRoutes = ['/profile', '/checkout'];
 const adminRoutes = ['/admin'];
 const adminRoutePermissions: Array<{ route: string; permission: Permission }> = [
@@ -25,7 +26,7 @@ const authRoutes = ['/auth/login', '/auth/register'];
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const pathnameWithoutLocale = pathname.replace(/^\/(id|en)/, '') || '/';
-  const ownsRoute = ownedRoutes.some((route) => pathnameWithoutLocale === route || pathnameWithoutLocale.startsWith(`${route}/`));
+  const ownsRoute = isOwnedByZone('content', pathnameWithoutLocale);
 
   if (!ownsRoute) {
     return NextResponse.redirect(new URL(`${pathname}${request.nextUrl.search}`, MAIN_ZONE_URL));

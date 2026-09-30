@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   AlertTriangle,
@@ -33,9 +33,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { formatCurrency, formatDate } from '@/shared/lib/formatters';
-import { adminApi, DashboardStats } from '@/domains/admin';
-import { useAuthStore } from '@/domains/auth';
+import { formatCurrency, formatDate } from '@cheerfully/shared/lib/formatters';
+import { adminApi, DashboardStats } from '@cheerfully/domains/admin';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import styles from './AdminDashboard.module.css';
 
 const STATUS_COLORS = ['#E8A0BF', '#8EC5D6', '#F6C85F', '#A8D5BA', '#9B8AFB', '#E57373'];

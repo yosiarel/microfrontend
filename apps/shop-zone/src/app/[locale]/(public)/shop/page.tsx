@@ -13,7 +13,7 @@ import {
   FilterSidebar,
   ProductSearch,
   QuickViewModal,
-} from '@/domains/shop';
+} from '@cheerfully/domains/shop';
 import styles from './ShopPage.module.css';
 
 export default function ShopPage() {
