@@ -6,8 +6,8 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AdminFAQ, contentApi } from '@/domains/content';
-import { useAuthStore } from '@/domains/auth';
+import { AdminFAQ, contentApi } from '@cheerfully/domains/content';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import { swal } from '@cheerfully/shared/lib/sweetalert';
 import styles from './AdminFAQPage.module.css';
 

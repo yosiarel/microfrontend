@@ -3,6 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/*": "./src/styles/*",
+    "./lib/*": "./src/lib/*",
+    "./components/*": "./src/components/*",
+    "./hooks/*": "./src/hooks/*",
+    "./state/*": "./src/state/*",
+    "./utils/*": "./src/utils/*",
+    "./domains/*": "./src/domains/*"
+  },
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@lottiefiles/dotlottie-react": "^0.19.16",

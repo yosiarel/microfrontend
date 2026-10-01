@@ -1,9 +1,18 @@
-// Root layout — the locale-specific layout lives in /[locale]/layout.tsx.
-// This file is required by Next.js but only serves as a passthrough.
-export default function RootLayout({
+import '@cheerfully/shared/styles/globals.css';
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <html lang="id">
+      <body>
+        <a href="#main-content" className="skip-to-content">
+          Skip to content
+        </a>
+        {children}
+      </body>
+    </html>
+  );
 }

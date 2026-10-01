@@ -1,19 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
 import { User as UserIcon, Package, LogOut, ExternalLink } from 'lucide-react';
 import { formatCurrency, formatDate } from '@cheerfully/shared/lib/formatters';
-import { useAuthStore } from '@/domains/auth';
-import { userApi } from '@/domains/user';
-import type { CustomerOrder } from '@/domains/user';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { userApi } from '@cheerfully/domains/user';
+import type { CustomerOrder } from '@cheerfully/domains/user';
 import styles from '../ProfilePage.module.css';
 
 export default function OrderHistoryPage() {
   const locale = useLocale();
-  const router = useRouter();
   const t = useTranslations('profile');
 
   const { user, token, logout } = useAuthStore();

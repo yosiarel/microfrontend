@@ -1,13 +1,15 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { User as UserIcon, Package, LogOut } from 'lucide-react';
 import { swal } from '@cheerfully/shared/lib/sweetalert';
-import { useAuthStore } from '@/domains/auth';
-import { userApi } from '@/domains/user';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { userApi } from '@cheerfully/domains/user';
 import styles from './ProfilePage.module.css';
 
 export default function ProfilePage() {
@@ -49,8 +51,9 @@ export default function ProfilePage() {
       const updated = await userApi.updateProfile({ name, phone }, token);
       updateUser(updated);
       swal.toast('Profil berhasil diperbarui!', 'success');
-    } catch (err: any) {
-      swal.error('Gagal memperbarui profil', err.message || 'Terjadi kesalahan.');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Terjadi kesalahan.';
+      swal.error('Gagal memperbarui profil', message);
     } finally {
       setIsSubmitting(false);
     }
@@ -61,7 +64,7 @@ export default function ProfilePage() {
       if (res.isConfirmed) {
         logout();
         swal.toast('Berhasil keluar', 'info');
-        router.push(`/${locale}`);
+        navigateByZone(router, `/${locale}`);
       }
     });
   };

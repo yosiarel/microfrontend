@@ -3,12 +3,16 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
 import { AuthProvider } from "@cheerfully/shared/components/providers/AuthProvider";
-import "@cheerfully/shared/styles/globals.css";
 
 export const metadata: Metadata = {
   title: "Cheerfully — Kerajinan Manik-Manik Handmade",
   description:
     "Temukan keindahan kerajinan manik-manik handmade yang unik dan penuh warna. Gelang, kalung, anting, dan cincin dari Cheerfully.",
+  icons: {
+    icon: "/images/Logo-cheerfuly.png",
+    shortcut: "/images/Logo-cheerfuly.png",
+    apple: "/images/Logo-cheerfuly.png",
+  },
 };
 
 export function generateStaticParams() {
@@ -27,17 +31,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
-      <body>
-        <a href="#main-content" className="skip-to-content">
-          Skip to content
-        </a>
-        <AuthProvider>
-          <NextIntlClientProvider locale={locale} messages={messages}>
-            {children}
-          </NextIntlClientProvider>
-        </AuthProvider>
-      </body>
-    </html>
+    <AuthProvider>
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        {children}
+      </NextIntlClientProvider>
+    </AuthProvider>
   );
 }

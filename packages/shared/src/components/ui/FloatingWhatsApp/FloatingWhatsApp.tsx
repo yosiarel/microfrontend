@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { MessageCircle } from 'lucide-react';
 import styles from './FloatingWhatsApp.module.css';
 
 export function FloatingWhatsApp() {

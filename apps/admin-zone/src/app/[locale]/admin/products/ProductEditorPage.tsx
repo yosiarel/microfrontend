@@ -1,16 +1,19 @@
 'use client';
 
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Check, ImagePlus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { operationsApi } from '@/domains/operations';
-import { useAuthStore } from '@/domains/auth';
-import { Category, shopApi } from '@/domains/shop';
+import { operationsApi } from '@cheerfully/domains/operations';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
+import { Category, shopApi } from '@cheerfully/domains/shop';
 import { swal } from '@cheerfully/shared/lib/sweetalert';
 import styles from './ProductEditorPage.module.css';
 
@@ -76,7 +79,15 @@ function ImagePreview({ file, index, alt, removeLabel, onRemove }: ImagePreviewP
 
   return (
     <figure className={styles.imagePreview}>
-      {previewUrl ? <img src={previewUrl} alt={`${alt} ${index + 1}`} /> : <div className={styles.imageLoading} />}
+      {previewUrl ? (
+        <Image
+          src={previewUrl}
+          alt={`${alt} ${index + 1}`}
+          width={300}
+          height={300}
+          unoptimized
+        />
+      ) : <div className={styles.imageLoading} />}
       <figcaption>
         <span>{index === 0 ? 'Cover' : `#${index + 1}`}</span>
         <button type="button" onClick={onRemove} aria-label={`${removeLabel} ${file.name}`}>
@@ -208,7 +219,7 @@ export function ProductEditorPage() {
       );
 
       await swal.success(t('successTitle'), t('successMessage'));
-      router.push(`/${locale}/admin/products`);
+      navigateByZone(router, `/${locale}/admin/products`);
     } catch (error) {
       setSubmitStatus('');
       setSubmitError(error instanceof Error ? error.message : t('genericError'));
@@ -391,7 +402,7 @@ export function ProductEditorPage() {
           {submitStatus && <p className={styles.submitStatus} role="status">{submitStatus}</p>}
 
           <div className={styles.formActions}>
-            <button type="button" className={styles.secondaryButton} onClick={() => router.push(`/${locale}/admin/products`)} disabled={isSubmitting}>{t('cancel')}</button>
+            <button type="button" className={styles.secondaryButton} onClick={() => navigateByZone(router, `/${locale}/admin/products`)} disabled={isSubmitting}>{t('cancel')}</button>
             <button type="submit" className={styles.primaryButton} disabled={isSubmitting || categoriesLoading}>
               {isSubmitting ? t('saving') : t('save')}
             </button>

@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server';
-import { NotFoundView } from '@/shared/components/ui/NotFoundView/NotFoundView';
+import { NotFoundView } from '@cheerfully/shared/components/ui/NotFoundView/NotFoundView';
 
 export default async function GlobalNotFound() {
   const locale = await getLocale();

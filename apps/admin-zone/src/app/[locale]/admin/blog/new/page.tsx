@@ -1,10 +1,12 @@
 'use client';
 
-import Link from 'next/link';
+import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
+
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useAuthStore } from '@/domains/auth';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import { BlogEditorPage } from '../BlogEditorPage';
 import styles from './NewBlogPage.module.css';
 
@@ -24,8 +26,8 @@ export default function NewBlogPage() {
 
       <BlogEditorPage
         token={token || undefined}
-        onSaved={() => router.push(blogPath)}
-        onCancel={() => router.push(blogPath)}
+        onSaved={() => navigateByZone(router, blogPath)}
+        onCancel={() => navigateByZone(router, blogPath)}
       />
     </main>
   );

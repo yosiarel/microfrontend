@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import styles from './HeroParallax.module.css';
 
 export interface Product {
@@ -115,11 +116,12 @@ export const ProductCard = ({
       className={styles.productCard}
     >
       <Link href={product.link} className={styles.productLink}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={product.thumbnail}
           alt={product.title}
           className={styles.productImage}
+          fill
+          sizes="(min-width: 768px) 30rem, 16rem"
           loading="lazy"
         />
       </Link>

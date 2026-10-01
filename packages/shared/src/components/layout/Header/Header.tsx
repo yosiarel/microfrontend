@@ -1,9 +1,11 @@
 'use client';
 
+import { navigateByZone } from '@/shared/components/navigation/ZoneAwareLink';
+
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
+import { usePathname, useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSession, signOut } from 'next-auth/react';
 import {
@@ -26,8 +28,8 @@ import {
 } from 'lucide-react';
 import styles from './Header.module.css';
 
-import { useCartStore } from '@/domains/shop/store/cartStore';
-import { isAdminRole } from '@cheerfully/shared/lib/rbac';
+import { useCartStore } from '@/shared/state/cartStore';
+import { isAdminRole } from '@/shared/lib/rbac';
 
 interface NavItem {
   label: string;
@@ -39,6 +41,7 @@ export function Header() {
   const t = useTranslations('common');
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const { data: session } = useSession();
 
   const [isScrolled, setIsScrolled] = useState(false);
@@ -100,7 +103,7 @@ export function Header() {
 
   const switchLocale = (newLocale: string) => {
     const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
-    window.location.href = `/${newLocale}${pathWithoutLocale}`;
+    navigateByZone(router, `/${newLocale}${pathWithoutLocale}`);
   };
 
   return (
@@ -151,13 +154,13 @@ export function Header() {
                   className={`${styles.langOption} ${locale === 'id' ? styles.activeLang : ''}`}
                   onClick={() => { switchLocale('id'); setIsLangOpen(false); }}
                 >
-                  🇮🇩 {t('language.id')}
+                  ID {t('language.id')}
                 </button>
                 <button
                   className={`${styles.langOption} ${locale === 'en' ? styles.activeLang : ''}`}
                   onClick={() => { switchLocale('en'); setIsLangOpen(false); }}
                 >
-                  🇬🇧 {t('language.en')}
+                  EN {t('language.en')}
                 </button>
               </div>
             )}
@@ -219,7 +222,7 @@ export function Header() {
                   <div className={styles.userDropdownDivider} />
                   <button
                     className={`${styles.userDropdownLink} ${styles.danger}`}
-                    onClick={() => signOut({ callbackUrl: `/${locale}` })}
+                    onClick={() => signOut()}
                   >
                     <LogOut size={16} />
                     {t('nav.logout')}
@@ -276,7 +279,7 @@ export function Header() {
               <div className={styles.drawerFooter}>
                 <button
                   className={`${styles.drawerLink} ${styles.danger}`}
-                  onClick={() => signOut({ callbackUrl: `/${locale}` })}
+                  onClick={() => signOut()}
                   style={{ width: '100%' }}
                 >
                   <LogOut size={18} />

@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import styles from './CategoriesSection.module.css';
 
 const CATEGORIES = [

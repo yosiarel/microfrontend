@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Star, MessageSquarePlus } from 'lucide-react';
 import { swal } from '@cheerfully/shared/lib/sweetalert';
 import { api } from '@cheerfully/shared/lib/api';
@@ -17,7 +17,6 @@ interface TestimonialItem {
 }
 
 export default function TestimonialsPage() {
-  const locale = useLocale();
   const t = useTranslations('testimonials');
 
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
@@ -73,7 +72,7 @@ export default function TestimonialsPage() {
                   ))}
                 </div>
 
-                <p className={styles.content}>"{item.content}"</p>
+                <p className={styles.content}>&quot;{item.content}&quot;</p>
 
                 <div className={styles.authorRow}>
                   <div className={styles.avatar}>

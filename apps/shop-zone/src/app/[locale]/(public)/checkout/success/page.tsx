@@ -1,7 +1,7 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, ShoppingBag, Home } from 'lucide-react';
@@ -9,22 +9,30 @@ import { formatCurrency } from '@cheerfully/shared/lib/formatters';
 import { api } from '@cheerfully/shared/lib/api';
 import styles from './SuccessPage.module.css';
 
+interface OrderSummary {
+  paymentStatus: string;
+  status: string;
+  totalAmount: number | string;
+  shippingAddress?: {
+    fullName?: string | null;
+    phone?: string | null;
+  } | null;
+}
+
 function OrderSuccessContent() {
   const locale = useLocale();
   const t = useTranslations('checkout');
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get('orderNumber');
 
-  const [order, setOrder] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(Boolean(orderNumber));
+  const [order, setOrder] = useState<OrderSummary | null>(null);
 
   useEffect(() => {
     if (orderNumber) {
       api
-        .get(`/orders/number/${orderNumber}`)
+        .get<OrderSummary>(`/orders/number/${orderNumber}`)
         .then((res) => setOrder(res.data))
-        .catch(() => setOrder(null))
-        .finally(() => setIsLoading(false));
+        .catch(() => setOrder(null));
     }
   }, [orderNumber]);
 

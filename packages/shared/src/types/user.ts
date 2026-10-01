@@ -1,4 +1,4 @@
-import type { UserRole } from '@cheerfully/shared/lib/rbac';
+import type { UserRole } from '@/shared/lib/rbac';
 
 export interface User {
   id: string;

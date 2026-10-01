@@ -2,8 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { HeroParallax, Product as ParallaxProduct } from '@cheerfully/shared/components/ui/HeroParallax/HeroParallax';
-import { api } from '@cheerfully/shared/lib/api';
+import { HeroParallax, Product as ParallaxProduct } from '@/shared/components/ui/HeroParallax/HeroParallax';
+import { api } from '@/shared/lib/api';
+
+interface GalleryProduct {
+  nameId: string;
+  nameEn: string;
+  slug: string;
+  images?: string[];
+}
 
 export function ParallaxGallerySection() {
   const locale = useLocale();
@@ -17,7 +24,7 @@ export function ParallaxGallerySection() {
     async function fetchGallery() {
       try {
         // Fetch more products for the parallax effect (it looks best with 10-15)
-        const res = await api.get<any[]>('/products?limit=15');
+        const res = await api.get<GalleryProduct[]>('/products?limit=15');
         if (!cancelled && res.success) {
           const formatted: ParallaxProduct[] = res.data.map(p => ({
             title: locale === 'id' ? p.nameId : p.nameEn,

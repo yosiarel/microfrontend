@@ -1,13 +1,13 @@
 'use client';
 
-import { HeroSection } from '@cheerfully/shared/components/home/HeroSection/HeroSection';
-import { CategoriesSection } from '@cheerfully/shared/components/home/CategoriesSection/CategoriesSection';
-import { StorySection } from '@cheerfully/shared/components/home/StorySection/StorySection';
-import { TestimonialsSection } from '@cheerfully/shared/components/home/TestimonialsSection/TestimonialsSection';
-import { BlogPreview } from '@cheerfully/shared/components/home/BlogPreview/BlogPreview';
-import { CtaSection } from '@cheerfully/shared/components/home/CtaSection/CtaSection';
-import { ParallaxGallerySection } from '@cheerfully/shared/components/home/ParallaxGallerySection/ParallaxGallerySection';
-import { ImageBreakSection } from '@cheerfully/shared/components/home/ImageBreakSection/ImageBreakSection';
+import { HeroSection } from '@/shared/components/home/HeroSection/HeroSection';
+import { CategoriesSection } from '@/shared/components/home/CategoriesSection/CategoriesSection';
+import { StorySection } from '@/shared/components/home/StorySection/StorySection';
+import { TestimonialsSection } from '@/shared/components/home/TestimonialsSection/TestimonialsSection';
+import { BlogPreview } from '@/shared/components/home/BlogPreview/BlogPreview';
+import { CtaSection } from '@/shared/components/home/CtaSection/CtaSection';
+import { ParallaxGallerySection } from '@/shared/components/home/ParallaxGallerySection/ParallaxGallerySection';
+import { ImageBreakSection } from '@/shared/components/home/ImageBreakSection/ImageBreakSection';
 
 export function LandingPage() {
   return (

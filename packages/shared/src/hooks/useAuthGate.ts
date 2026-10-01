@@ -1,11 +1,13 @@
 'use client';
 
+import { navigateByZone } from '@/shared/components/navigation/ZoneAwareLink';
+
 import { useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
-import { swal } from '@cheerfully/shared/lib/sweetalert';
-import { isAdminRole } from '@cheerfully/shared/lib/rbac';
+import { swal } from '@/shared/lib/sweetalert';
+import { isAdminRole } from '@/shared/lib/rbac';
 
 export function useAuthGate() {
   const { data: session, status } = useSession();
@@ -27,7 +29,7 @@ export function useAuthGate() {
       const result = await swal.confirm(t('loginRequiredTitle'), t('loginRequiredMessage'));
       if (result.isConfirmed) {
         const callbackUrl = encodeURIComponent(pathname || `/${locale}/shop`);
-        router.push(`/${locale}/auth/login?callbackUrl=${callbackUrl}`);
+        navigateByZone(router, `/${locale}/auth/login?callbackUrl=${callbackUrl}`);
       }
       return false;
     },
@@ -52,7 +54,7 @@ export function useAuthGate() {
       const result = await swal.confirm(t('loginRequiredTitle'), t('loginRequiredMessage'));
       if (result.isConfirmed) {
         const callbackUrl = encodeURIComponent(pathname || `/${locale}/shop`);
-        router.push(`/${locale}/auth/login?callbackUrl=${callbackUrl}`);
+        navigateByZone(router, `/${locale}/auth/login?callbackUrl=${callbackUrl}`);
       }
       return false;
     },

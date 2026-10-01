@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useState, useRef, useMemo } from 'react';
+import type { CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { Star, MessageCircle, Move } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { api } from '@cheerfully/shared/lib/api';
+import { api } from '@/shared/lib/api';
 import styles from './TestimonialsSection.module.css';
 
 interface Testimonial {
@@ -40,7 +41,7 @@ const MOBILE_OFFSETS = [
   { marginLeft: '10%', rotate: -1.8 },
 ];
 
-import { ScrollFloat } from '@cheerfully/shared/components/ui/ScrollFloat/ScrollFloat';
+import { ScrollFloat } from '@/shared/components/ui/ScrollFloat/ScrollFloat';
 
 function BubbleCard({ 
   item, index, theme, style, drag, dragConstraints, onPointerDown 
@@ -48,7 +49,7 @@ function BubbleCard({
   item: Testimonial; 
   index: number; 
   theme: typeof PASTEL_BUBBLE_THEMES[0]; 
-  style: Record<string, any>;
+  style: CSSProperties;
   drag?: boolean | 'x' | 'y';
   dragConstraints?: React.RefObject<HTMLElement | null>;
   onPointerDown?: () => void;

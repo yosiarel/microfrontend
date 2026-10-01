@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSession } from 'next-auth/react';
-import { ProductCard, useWishlistStore } from '@/domains/shop';
+import { ProductCard } from '@cheerfully/domains/shop';
+import { useWishlistStore } from '@cheerfully/shared/state/wishlistStore';
 import styles from './WishlistPage.module.css';
 
 export default function WishlistPage() {

@@ -1,6 +1,7 @@
 {
   "name": "cheerfully-workspace",
   "private": true,
+  "packageManager": "npm@11.4.1",
   "workspaces": [
     "apps/*",
     "packages/*"

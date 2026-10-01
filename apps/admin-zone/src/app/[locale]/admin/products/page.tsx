@@ -1,14 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Image from 'next/image';
+import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useLocale } from 'next-intl';
 import { Plus, Trash2, Eye } from 'lucide-react';
 import { formatCurrency } from '@cheerfully/shared/lib/formatters';
 import { swal } from '@cheerfully/shared/lib/sweetalert';
-import { shopApi, Product } from '@/domains/shop';
-import { operationsApi } from '@/domains/operations';
-import { useAuthStore } from '@/domains/auth';
+import { shopApi, Product } from '@cheerfully/domains/shop';
+import { operationsApi } from '@cheerfully/domains/operations';
+import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import { useTranslations } from 'next-intl';
 import styles from './AdminProductsPage.module.css';
 
@@ -102,7 +103,13 @@ export default function AdminProductsPage() {
                           }}
                         >
                           {prod.images && prod.images.length > 0 ? (
-                            <img src={prod.images[0]} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            <Image
+                              src={prod.images[0]}
+                              alt={name}
+                              width={40}
+                              height={40}
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            />
                           ) : (
                             <span>✨</span>
                           )}
