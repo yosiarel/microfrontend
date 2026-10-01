@@ -202,6 +202,8 @@ Zustand memiliki karakteristik yang berbeda dari cookie NextAuth. Setiap zona me
 
 ## 5. Alur Komunikasi Sistem
 
+Diagram sekuensial berikut menggambarkan siklus pengambilan data frontend secara umum pada arsitektur Micro-Frontend, sehingga berlaku untuk seluruh zona dan tidak terikat pada satu rute tertentu:
+
 ```mermaid
 sequenceDiagram
 autonumber
@@ -209,9 +211,9 @@ actor User as Pengguna
 
 box rgba(255, 255, 200, 0.3) Frontend Micro-Frontend Multi-Zones
 participant Gateway@{ "type": "boundary" } as Middleware Gateway<br/>main-zone
-participant ZoneRouter@{ "type": "boundary" } as App Router<br/>shop-zone
-participant ZoneUI@{ "type": "entity" } as Commerce Domain<br/>Client Component
-participant ZoneSvc@{ "type": "control" } as Commerce API Service
+participant ZoneRouter@{ "type": "boundary" } as App Router<br/>zona tujuan
+participant ZoneUI@{ "type": "entity" } as Domain Client Component
+participant ZoneSvc@{ "type": "control" } as Domain API Service
 participant SharedFetch@{ "type": "control" } as Shared API Fetcher
 end
 
@@ -219,10 +221,10 @@ box rgba(200, 200, 255, 0.3) Backend System
 participant BackendAPI as Express REST API
 end
 
-User->>Gateway: Mengakses /id/shop pada origin publik
+User->>Gateway: Mengakses halaman pada origin publik
 Gateway->>Gateway: Memeriksa locale, proteksi rute, dan status sesi
 Gateway->>Gateway: Mencocokkan aturan rewrite dari peta rute bersama
-Gateway->>ZoneRouter: Meneruskan permintaan ke zona shop-zone
+Gateway->>ZoneRouter: Meneruskan permintaan ke zona pemilik rute
 ZoneRouter->>ZoneRouter: Resolusi rute komponen
 ZoneRouter-->>Gateway: Mengirim HTML/RSC beserta referensi aset
 Gateway-->>User: Mengembalikan respons pada URL publik yang sama
@@ -230,7 +232,7 @@ Gateway-->>User: Mengembalikan respons pada URL publik yang sama
 Note over Gateway, ZoneRouter: Aset zona diminta melalui jalur ber-prefix dan diteruskan oleh gateway
 
 Note over User, ZoneUI: Fase Interaksi dan Eksekusi Klien setelah hidrasi bundel zona
-User->>ZoneUI: Berinteraksi dengan antarmuka katalog
+User->>ZoneUI: Berinteraksi dengan antarmuka domain
 
 ZoneUI->>ZoneSvc: Meminta data spesifik domain
 ZoneSvc->>SharedFetch: Menyiapkan HTTP request
@@ -246,7 +248,7 @@ ZoneUI->>ZoneUI: Memperbarui state komponen
 ZoneUI-->>User: Me-render ulang tampilan data
 ```
 
-Siklus dimulai ketika pengguna meminta URL publik `/id/shop` melalui browser. Permintaan tersebut diterima oleh `main-zone` pada port 3000, kemudian middleware memeriksa locale, rute yang dilindungi, dan status sesi apabila diperlukan. Setelah itu, aturan `rewrites()` yang dibangkitkan dari peta rute bersama mencocokkan pola rute perdagangan, mempertahankan parameter locale `id`, dan melakukan reverse proxy internal ke `shop-zone` pada port 3001 tanpa mengubah URL yang ditampilkan pada browser. `shop-zone` menerima rute tersebut dan mengirimkan keluaran aplikasi beserta aset yang diperlukan; browser kemudian menjalankan JavaScript dan melakukan hidrasi komponen halaman. Setelah hidrasi, `shopApi` pada `packages/domains/src/shop/services/shopApi.ts` menggunakan klien HTTP dari `packages/shared/src/lib/api.ts` untuk mengirim permintaan data ke Backend API pada port 5000, menerima data produk beserta metadata pagination, dan memperbarui state antarmuka katalog. Pada arsitektur monolitik, resolusi rute, rendering halaman, dan pemanggilan layanan aplikasi berlangsung di dalam satu aplikasi dan satu proses deployment; pada arsitektur ini, resolusi awal dilakukan oleh `main-zone`, rendering domain dilakukan oleh `shop-zone`, dan komunikasi data menggunakan lapisan layanan bersama menuju Backend API, sehingga komponen tersebut dapat dibangun, dijalankan, dan diskalakan secara independen tanpa mengubah pengalaman pengguna sebagai satu situs.
+Sebagai contoh penerapan siklus tersebut, dimulai ketika pengguna meminta URL publik `/id/shop` melalui browser. Permintaan tersebut diterima oleh `main-zone` pada port 3000, kemudian middleware memeriksa locale, rute yang dilindungi, dan status sesi apabila diperlukan. Setelah itu, aturan `rewrites()` yang dibangkitkan dari peta rute bersama mencocokkan pola rute perdagangan, mempertahankan parameter locale `id`, dan melakukan reverse proxy internal ke `shop-zone` pada port 3001 tanpa mengubah URL yang ditampilkan pada browser. `shop-zone` menerima rute tersebut dan mengirimkan keluaran aplikasi beserta aset yang diperlukan; browser kemudian menjalankan JavaScript dan melakukan hidrasi komponen halaman. Setelah hidrasi, `shopApi` pada `packages/domains/src/shop/services/shopApi.ts` menggunakan klien HTTP dari `packages/shared/src/lib/api.ts` untuk mengirim permintaan data ke Backend API pada port 5000, menerima data produk beserta metadata pagination, dan memperbarui state antarmuka katalog. Pada arsitektur monolitik, resolusi rute, rendering halaman, dan pemanggilan layanan aplikasi berlangsung di dalam satu aplikasi dan satu proses deployment; pada arsitektur ini, resolusi awal dilakukan oleh `main-zone`, rendering domain dilakukan oleh `shop-zone`, dan komunikasi data menggunakan lapisan layanan bersama menuju Backend API, sehingga komponen tersebut dapat dibangun, dijalankan, dan diskalakan secara independen tanpa mengubah pengalaman pengguna sebagai satu situs.
 
 Catatan penting untuk lingkungan pengembangan: ketika halaman zona disajikan melalui `rewrites()` milik main-zone, WebSocket HMR milik zona tidak dapat di-upgrade oleh proxy rewrite tersebut. React debug channel menumpang pada socket itu, sehingga halaman zona sempat tidak pernah melakukan hidrasi dan hanya menampilkan skeleton tanpa satu pun permintaan data. Kondisi ini diselesaikan dengan menonaktifkan `experimental.reactDebugChannel` pada `shop-zone`, `content-zone`, dan `admin-zone`. Jalur debug channel hanya aktif pada dev server, sehingga pada hasil build produksi tidak ada socket yang ditunggu dan hidrasi berjalan normal. Karena itu seluruh pengukuran performa pada penelitian ini dilakukan terhadap hasil build produksi.
 

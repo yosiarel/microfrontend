@@ -13,15 +13,25 @@ import styles from './StorySection.module.css';
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
+type StoryBead = {
+  id: number;
+  titleKey: string;
+  descKey: string;
+  color: string;
+  labelColor: string;
+  emoji: string;
+  image: string;
+  finalAngle: number;
+};
 
-const STORY_BEADS = [
-  { id: 1, titleKey: 'step1Title', descKey: 'step1Desc', color: '#E8A0BF', labelColor: '#C86B93', emoji: '🎨', finalAngle: -90 },
-  { id: 2, titleKey: 'step2Title', descKey: 'step2Desc', color: '#F9F5E3', labelColor: '#9E841B', emoji: '💎', finalAngle: -30 },
-  { id: 3, titleKey: 'step3Title', descKey: 'step3Desc', color: '#99DBB4', labelColor: '#368C5D', emoji: '📿', finalAngle: 30 },
-  { id: 4, titleKey: 'step4Title', descKey: 'step4Desc', color: '#B8C0FF', labelColor: '#5360C7', emoji: '✨', finalAngle: 90 },
-  { id: 5, titleKey: 'step5Title', descKey: 'step5Desc', color: '#FFD3B6', labelColor: '#D97736', emoji: '🔍', finalAngle: 150 },
-  { id: 6, titleKey: 'step6Title', descKey: 'step6Desc', color: '#D8B4F8', labelColor: '#8C4DBF', emoji: '💖', finalAngle: 210 },
-] as const;
+const STORY_BEADS: StoryBead[] = [
+  { id: 1, titleKey: 'step1Title', descKey: 'step1Desc', color: '#E8A0BF', labelColor: '#C86B93', emoji: '🎨', image: 'https://res.cloudinary.com/dznn7frej/image/upload/v1790817311/Satu_sk0jiq.jpg', finalAngle: -90 },
+  { id: 2, titleKey: 'step2Title', descKey: 'step2Desc', color: '#F9F5E3', labelColor: '#9E841B', emoji: '💎', image: 'https://res.cloudinary.com/dznn7frej/image/upload/v1790817328/Gemini_Generated_Image_48lw4048lw4048lw_axzx3d.jpg', finalAngle: -30 },
+  { id: 3, titleKey: 'step3Title', descKey: 'step3Desc', color: '#99DBB4', labelColor: '#368C5D', emoji: '📿', image: 'https://res.cloudinary.com/dznn7frej/image/upload/v1790817666/Gemini_Generated_Image_k6kd59k6kd59k6kd_oh2gie.jpg', finalAngle: 30 },
+  { id: 4, titleKey: 'step4Title', descKey: 'step4Desc', color: '#B8C0FF', labelColor: '#5360C7', emoji: '✨', image: 'https://res.cloudinary.com/dznn7frej/image/upload/v1790817666/Gemini_Generated_Image_4cj2hw4cj2hw4cj2_dagftd.jpg', finalAngle: 90 },
+  { id: 5, titleKey: 'step5Title', descKey: 'step5Desc', color: '#FFD3B6', labelColor: '#D97736', emoji: '🔍', image: 'https://res.cloudinary.com/dznn7frej/image/upload/v1790817919/Gemini_Generated_Image_1z6ftp1z6ftp1z6f_pxnc2e.jpg', finalAngle: 150 },
+  { id: 6, titleKey: 'step6Title', descKey: 'step6Desc', color: '#D8B4F8', labelColor: '#8C4DBF', emoji: '💖', image: 'https://res.cloudinary.com/dznn7frej/image/upload/v1790817665/Gemini_Generated_Image_cwwis5cwwis5cwwi_m4knxu.jpg', finalAngle: 210 },
+];
 
 // 3D Scene Component
 function SceneContent({ t, sectionRef }: { t: (key: string) => string, sectionRef: React.RefObject<HTMLDivElement | null> }) {
