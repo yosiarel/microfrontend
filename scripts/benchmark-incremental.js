@@ -94,6 +94,33 @@ function formatBytes(bytes) {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
+/** Menelusuri semua berkas di dalam sebuah direktori, rekursif. */
+function walkFiles(dirPath, acc = []) {
+  if (!fs.existsSync(dirPath)) return acc;
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) walkFiles(fullPath, acc);
+    else if (entry.isFile()) acc.push(fullPath);
+  }
+  return acc;
+}
+
+/** Memastikan marker benar-benar ikut terkompilasi ke keluaran zona target. */
+function markerArtifacts(marker) {
+  const needle = marker.toLowerCase();
+  const found = [];
+  for (const zone of ZONES) {
+    for (const file of walkFiles(path.join(zoneNextDir(zone), 'static'))) {
+      if (!/\.(css|js)$/.test(file)) continue;
+      if (fs.readFileSync(file, 'utf8').toLowerCase().includes(needle)) {
+        found.push(path.relative(ROOT_DIR, file).split(path.sep).join('/'));
+      }
+    }
+  }
+  return found;
+}
+
 /** Menulis marker baru; nilai lama wajib muncul tepat sekali. */
 function applyMarker(iteration) {
   const previous = iteration === 0 ? BASELINE_MARKER : markerFor(iteration - 1);
@@ -181,12 +208,17 @@ function readRunSummary() {
   const unexpected = ZONES.filter((zone) => zone.dir === TARGET_ZONE
     ? zoneCache[zone.key] !== 'MISS'
     : zoneCache[zone.key] !== 'HIT');
-  const valid = unexpected.length === 0;
+  const markerFiles = markerArtifacts(marker);
+  const markerInBuild = markerFiles.length > 0;
+  const valid = unexpected.length === 0 && markerInBuild;
   console.log(`      jumlah durasi task : ${sumZoneBuildSec.toFixed(3)} s`);
+  console.log(`      marker di hasil build: ${markerInBuild ? markerFiles.length + ' berkas, mis. ' + markerFiles[0] : 'TIDAK DITEMUKAN'}`);
   if (ITERATION === 0) {
     console.log('      validasi pola cache: tidak dinilai pada warm-up (semua zona dingin)');
   } else {
-    console.log(`      validasi pola cache: ${valid ? 'VALID (shop MISS, sisanya HIT)' : 'TIDAK VALID -> ' + unexpected.map((zone) => zone.dir + '=' + zoneCache[zone.key]).join(', ')}`);
+    const problems = unexpected.map((zone) => zone.dir + '=' + zoneCache[zone.key]);
+    if (!markerInBuild) problems.push('marker tidak ditemukan di hasil build');
+    console.log(`      validasi: ${problems.length === 0 ? 'VALID (shop MISS, sisanya HIT, marker terkompilasi)' : 'TIDAK VALID -> ' + problems.join(', ')}`);
   }
   console.log(`      ringkasan turbo    : ${summaryFile}`);
   console.log('');

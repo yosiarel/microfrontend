@@ -1,2 +1,0 @@
-Iteration,Build_Time_Seconds,Bundle_Size_KB,Total_Static_KB,Sum_Zone_Build_Sec,Main_Build_Sec,Shop_Build_Sec,Content_Build_Sec,Admin_Build_Sec,Main_Size_KB,Shop_Size_KB,Content_Size_KB,Admin_Size_KB,Main_Static_KB,Shop_Static_KB,Content_Static_KB,Admin_Static_KB
-1,45.828,389988.88,7489.20,161.495,42.253,39.279,39.121,40.842,119399.91,78136.41,75682.82,116769.74,2652.35,1345.14,1252.68,2239.03
