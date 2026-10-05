@@ -1,0 +1,168 @@
+name: "Micro-Frontend Build Benchmark (30 Iterations)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Number of benchmark iterations"
+        required: false
+        default: "30"
+        type: string
+      node_version:
+        description: "Node.js version to use"
+        required: false
+        default: "22"
+        type: string
+
+jobs:
+  benchmark:
+    name: "Run Build Benchmark"
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    env:
+      NEXT_PUBLIC_API_URL: "https://placeholder-api.example.com"
+      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+      NEXTAUTH_URL: "http://localhost:3000"
+      NEXTAUTH_SECRET: "benchmark-secret-not-for-production"
+      AUTH_SECRET: "benchmark-secret-not-for-production"
+      AUTH_TRUST_HOST: "true"
+      MAIN_ZONE_URL: "http://localhost:3000"
+      SHOP_ZONE_URL: "http://localhost:3001"
+      CONTENT_ZONE_URL: "http://localhost:3002"
+      ADMIN_ZONE_URL: "http://localhost:3003"
+      GOOGLE_CLIENT_ID: "benchmark-placeholder"
+      GOOGLE_CLIENT_SECRET: "benchmark-placeholder"
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+      BENCHMARK_CONCURRENCY: "10"
+
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+
+      - name: "Setup Node.js ${{ inputs.node_version }}"
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: "npm"
+
+      - name: "Install dependencies (npm ci)"
+        run: npm ci
+
+      - name: "Log environment info"
+        run: |
+          echo "============================================"
+          echo "  BENCHMARK ENVIRONMENT INFO"
+          echo "============================================"
+          echo "Date       : $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "Runner OS  : ${{ runner.os }}"
+          echo "Runner Arch: ${{ runner.arch }}"
+          echo "Node.js    : $(node --version)"
+          echo "npm        : $(npm --version)"
+          echo "Concurrency: ${BENCHMARK_CONCURRENCY}"
+          echo "CPU Info   :"
+          lscpu | grep -E "Model name|CPU\(s\)|Thread|Core|MHz"
+          echo "Memory     :"
+          free -h
+          echo "Disk       :"
+          df -h .
+          echo "============================================"
+
+      - name: "Execute benchmark (${{ inputs.iterations }} iterations)"
+        run: |
+          ITERATIONS=${{ inputs.iterations }}
+          echo "Starting ${ITERATIONS} benchmark iterations..."
+          echo ""
+
+          for i in $(seq 1 $ITERATIONS); do
+            echo "--------------------------------------------"
+            echo "  Starting iteration $i of $ITERATIONS"
+            echo "--------------------------------------------"
+            node scripts/benchmark-build.js $i
+            echo ""
+          done
+
+          echo "All ${ITERATIONS} iterations completed!"
+
+      - name: "Display results summary"
+        run: |
+          echo ""
+          echo "============================================"
+          echo "  BENCHMARK RESULTS"
+          echo "============================================"
+          echo ""
+          cat microfrontend-benchmark-results.csv
+          echo ""
+          echo "--------------------------------------------"
+          echo "  STATISTICS"
+          echo "--------------------------------------------"
+
+          awk -F',' 'NR > 1 {
+            count++;
+            sum_time += $2;
+            sum_size += $3;
+            sum_static += $4;
+            sum_zone += $5;
+            times[count] = $2;
+            sizes[count] = $3;
+            if (count == 1 || $2 < min_time) min_time = $2;
+            if (count == 1 || $2 > max_time) max_time = $2;
+            if (count == 1 || $3 < min_size) min_size = $3;
+            if (count == 1 || $3 > max_size) max_size = $3;
+            for (c = 6; c <= 9; c++) zone_sum[c] += $c;
+          }
+          END {
+            if (count == 0) { print "  Tidak ada data."; exit 1; }
+
+            avg_time = sum_time / count;
+            avg_size = sum_size / count;
+            avg_zone = sum_zone / count;
+
+            if (count > 1) {
+              for (i = 1; i <= count; i++) {
+                sd_time += (times[i] - avg_time) ^ 2;
+                sd_size += (sizes[i] - avg_size) ^ 2;
+              }
+              sd_time = sqrt(sd_time / (count - 1));
+              sd_size = sqrt(sd_size / (count - 1));
+            } else { sd_time = 0; sd_size = 0; }
+
+            printf "  Total Iterations : %d\n", count;
+            printf "\n";
+            printf "  Build Time wall clock (seconds):\n";
+            printf "    Mean   : %.3f s\n", avg_time;
+            printf "    Std Dev: %s\n", (count > 1 ? sprintf("%.3f s", sd_time) : "n/a (butuh minimal 2 iterasi)");
+            printf "    Min    : %.3f s\n", min_time;
+            printf "    Max    : %.3f s\n", max_time;
+            printf "    Range  : %.3f s\n", max_time - min_time;
+            printf "\n";
+            printf "  Jumlah durasi zona / kerja serial (seconds):\n";
+            printf "    Mean   : %.3f s\n", avg_zone;
+            printf "\n";
+            printf "  Total Bundle Size (KB):\n";
+            printf "    Mean   : %.2f KB\n", avg_size;
+            printf "    Std Dev: %s\n", (count > 1 ? sprintf("%.2f KB", sd_size) : "n/a (butuh minimal 2 iterasi)");
+            printf "    Min    : %.2f KB\n", min_size;
+            printf "    Max    : %.2f KB\n", max_size;
+            printf "\n";
+            printf "  Total Client Assets (KB):\n";
+            printf "    Mean   : %.2f KB\n", sum_static / count;
+            printf "\n";
+            printf "  Rata-rata durasi build per zona (seconds):\n";
+            printf "    main-zone    : %.3f s\n", zone_sum[6] / count;
+            printf "    shop-zone    : %.3f s\n", zone_sum[7] / count;
+            printf "    content-zone : %.3f s\n", zone_sum[8] / count;
+            printf "    admin-zone   : %.3f s\n", zone_sum[9] / count;
+          }' microfrontend-benchmark-results.csv
+
+          echo ""
+          echo "============================================"
+
+      - name: "Upload benchmark results"
+        uses: actions/upload-artifact@v4
+        with:
+          name: microfrontend-benchmark-results
+          path: microfrontend-benchmark-results.csv
+          retention-days: 90
+          if-no-files-found: error
