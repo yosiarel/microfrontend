@@ -154,13 +154,13 @@ export function Header() {
                   className={`${styles.langOption} ${locale === 'id' ? styles.activeLang : ''}`}
                   onClick={() => { switchLocale('id'); setIsLangOpen(false); }}
                 >
-                  ID {t('language.id')}
+                  🇮🇩 {t('language.id')}
                 </button>
                 <button
                   className={`${styles.langOption} ${locale === 'en' ? styles.activeLang : ''}`}
                   onClick={() => { switchLocale('en'); setIsLangOpen(false); }}
                 >
-                  EN {t('language.en')}
+                  🇬🇧 {t('language.en')}
                 </button>
               </div>
             )}
