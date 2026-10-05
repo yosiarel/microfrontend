@@ -1,0 +1,170 @@
+name: "Micro-Frontend Incremental Build Benchmark (30 Iterations)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Number of measured iterations (warm-up iteration 0 is always added)"
+        required: false
+        default: "30"
+        type: string
+      node_version:
+        description: "Node.js version to use"
+        required: false
+        default: "22"
+        type: string
+
+jobs:
+  benchmark:
+    name: "Run Incremental Build Benchmark"
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    env:
+      NEXT_PUBLIC_API_URL: "https://placeholder-api.example.com"
+      NEXT_PUBLIC_APP_URL: "http://localhost:3000"
+      NEXTAUTH_URL: "http://localhost:3000"
+      NEXTAUTH_SECRET: "benchmark-secret-not-for-production"
+      AUTH_SECRET: "benchmark-secret-not-for-production"
+      AUTH_TRUST_HOST: "true"
+      MAIN_ZONE_URL: "http://localhost:3000"
+      SHOP_ZONE_URL: "http://localhost:3001"
+      CONTENT_ZONE_URL: "http://localhost:3002"
+      ADMIN_ZONE_URL: "http://localhost:3003"
+      GOOGLE_CLIENT_ID: "benchmark-placeholder"
+      GOOGLE_CLIENT_SECRET: "benchmark-placeholder"
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+      BENCHMARK_CONCURRENCY: "10"
+
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+
+      - name: "Setup Node.js ${{ inputs.node_version }}"
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node_version }}
+          cache: "npm"
+
+      - name: "Install dependencies (npm ci)"
+        run: npm ci
+
+      - name: "Log environment info"
+        run: |
+          echo "============================================"
+          echo "  INCREMENTAL BENCHMARK ENVIRONMENT INFO"
+          echo "============================================"
+          echo "Date       : $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          echo "Runner OS  : ${{ runner.os }}"
+          echo "Runner Arch: ${{ runner.arch }}"
+          echo "Node.js    : $(node --version)"
+          echo "npm        : $(npm --version)"
+          echo "Concurrency: ${BENCHMARK_CONCURRENCY}"
+          echo "CPU Info   :"
+          lscpu | grep -E "Model name|CPU\(s\)|Thread|Core|MHz"
+          echo "Memory     :"
+          free -h
+          echo "Disk       :"
+          df -h .
+          echo "============================================"
+
+      - name: "Warm-up build (iteration 0, discarded)"
+        run: |
+          echo "Warm-up: membangun cache Turborepo tanpa dicatat."
+          node scripts/benchmark-incremental.js 0
+
+      - name: "Execute benchmark (${{ inputs.iterations }} iterations)"
+        run: |
+          ITERATIONS=${{ inputs.iterations }}
+          echo "Starting ${ITERATIONS} measured iterations (cache dibiarkan hidup)..."
+
+          for i in $(seq 1 $ITERATIONS); do
+            echo "--------------------------------------------"
+            echo "  Starting iteration $i of $ITERATIONS"
+            echo "--------------------------------------------"
+            node scripts/benchmark-incremental.js $i
+            echo ""
+          done
+
+          echo "All ${ITERATIONS} iterations completed!"
+
+      - name: "Display results summary"
+        run: |
+          echo ""
+          echo "============================================"
+          echo "  INCREMENTAL BENCHMARK RESULTS"
+          echo "============================================"
+          cat microfrontend-benchmark-incremental-results.csv
+          echo ""
+          echo "--------------------------------------------"
+          echo "  STATISTICS"
+          echo "--------------------------------------------"
+
+          awk -F',' 'NR > 1 {
+            count++;
+            sum_wall += $2;
+            sum_task += $5;
+            sum_static += $4;
+            walls[count] = $2;
+            tasktime[count] = $5;
+            if (count == 1 || $2 < min_wall) min_wall = $2;
+            if (count == 1 || $2 > max_wall) max_wall = $2;
+            if (count == 1 || $5 < min_task) min_task = $5;
+            if (count == 1 || $5 > max_task) max_task = $5;
+            if ($22 == "TRUE") valid++; else invalid++;
+            for (c = 6; c <= 9; c++) zone_sum[c] += $c;
+          }
+          END {
+            if (count == 0) { print "  Tidak ada data."; exit 1; }
+
+            avg_wall = sum_wall / count;
+            avg_task = sum_task / count;
+            avg_static = sum_static / count;
+
+            if (count > 1) {
+              for (i = 1; i <= count; i++) {
+                sd_wall += (walls[i] - avg_wall) ^ 2;
+                sd_task += (tasktime[i] - avg_task) ^ 2;
+              }
+              sd_wall = sqrt(sd_wall / (count - 1));
+              sd_task = sqrt(sd_task / (count - 1));
+            } else { sd_wall = 0; sd_task = 0; }
+
+            printf "  Total Iterations      : %d\n", count;
+            printf "  Iterasi valid (MISS/HIT sesuai) : %d\n", valid;
+            printf "  Iterasi tidak valid   : %d\n", invalid;
+            printf "\n";
+            printf "  Jumlah durasi task / kerja serial (seconds) - METRIK UTAMA:\n";
+            printf "    Mean   : %.3f s\n", avg_task;
+            printf "    Std Dev: %s\n", (count > 1 ? sprintf("%.3f s", sd_task) : "n/a");
+            printf "    Min    : %.3f s\n", min_task;
+            printf "    Max    : %.3f s\n", max_task;
+            printf "    Range  : %.3f s\n", max_task - min_task;
+            printf "\n";
+            printf "  Wall clock turbo (seconds):\n";
+            printf "    Mean   : %.3f s\n", avg_wall;
+            printf "    Std Dev: %s\n", (count > 1 ? sprintf("%.3f s", sd_wall) : "n/a");
+            printf "    Min    : %.3f s\n", min_wall;
+            printf "    Max    : %.3f s\n", max_wall;
+            printf "\n";
+            printf "  Total Client Assets (KB):\n";
+            printf "    Mean   : %.2f KB\n", avg_static;
+            printf "\n";
+            printf "  Rata-rata durasi per zona (seconds):\n";
+            printf "    main-zone    : %.3f s\n", zone_sum[6] / count;
+            printf "    shop-zone    : %.3f s\n", zone_sum[7] / count;
+            printf "    content-zone : %.3f s\n", zone_sum[8] / count;
+            printf "    admin-zone   : %.3f s\n", zone_sum[9] / count;
+          }' microfrontend-benchmark-incremental-results.csv
+
+          echo ""
+          echo "============================================"
+
+      - name: "Upload benchmark results"
+        uses: actions/upload-artifact@v4
+        with:
+          name: microfrontend-benchmark-incremental-results
+          path: microfrontend-benchmark-incremental-results.csv
+          retention-days: 90
+          if-no-files-found: error
