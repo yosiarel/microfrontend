@@ -44,6 +44,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  /* Boleh menyusut, tapi teksnya dipotong rapi lewat .logoText di bawah
+     supaya tidak menumpuk ke tombol bahasa pada layar sempit. */
+  min-width: 0;
   text-decoration: none;
   color: var(--color-text);
   font-family: var(--font-display);
@@ -60,6 +63,12 @@
   width: 40px;
   height: 40px;
   object-fit: contain;
+}
+
+.logoText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ── Desktop Nav ────────────────────────────────────── */
@@ -116,6 +125,36 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
+}
+
+/* Di layar sempit, logo 146px + aksi 228px melebihi lebar container,
+   sehingga logo dipaksa menyusut dan teksnya meluber menimpa tombol bahasa.
+   Ukuran di bawah ini membuat keduanya muat mulai dari lebar ~350px. */
+@media (max-width: 480px) {
+  .logo {
+    font-size: var(--text-body);
+    gap: var(--space-1);
+  }
+
+  .logoIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .actions {
+    gap: 0;
+  }
+
+  .iconBtn,
+  .menuBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .langBtn {
+    font-size: 0.8rem;
+    padding: var(--space-1) var(--space-2);
+  }
 }
 
 /* ── Icon Button ────────────────────────────────────── */

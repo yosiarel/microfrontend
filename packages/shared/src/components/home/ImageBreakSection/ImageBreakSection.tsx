@@ -42,11 +42,11 @@ export function ImageBreakSection() {
       {/* 2. LAYER TENGAH: LENGAN & GELANG */}
       <motion.div className={styles.handWrap} style={{ y: handY }}>
         <Image
-          src="https://res.cloudinary.com/dznn7frej/image/upload/v1790430438/hands_bgspmb.png" 
+          src="/images/hands_bgspmb.png"
           alt="Hand wearing Cheerfully bracelets" 
           className={styles.handImage}
-          width={1100}
-          height={700}
+          width={1200}
+          height={654}
           sizes="(min-width: 1024px) 75vw, 95vw"
         />
       </motion.div>

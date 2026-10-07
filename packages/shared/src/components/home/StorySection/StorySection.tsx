@@ -1,10 +1,10 @@
 'use client';
 
-import { useRef, useEffect, useState, useMemo } from 'react';
+import { Suspense, useRef, useEffect, useState, useMemo } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Canvas } from '@react-three/fiber';
-import { Html, Environment, ContactShadows, PresentationControls } from '@react-three/drei';
+import { Html, Environment, ContactShadows, PresentationControls, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -342,7 +342,14 @@ function SceneContent({ t, sectionRef }: { t: (key: string) => string, sectionRe
     <>
       <ambientLight intensity={0.9} />
       <directionalLight position={[5, 10, 5]} intensity={1.5} castShadow />
-      <Environment preset="city" />
+      {/* Environment dibuat lokal dengan Lightformer supaya tidak lagi
+          mengunduh file HDR dari raw.githack.com lewat CDN eksternal. */}
+      <Environment resolution={64}>
+        <Lightformer intensity={2} position={[0, 5, -9]} scale={[10, 10, 1]} />
+        <Lightformer intensity={1.2} position={[-5, 1, -1]} rotation-y={Math.PI / 2} scale={[20, 1, 1]} />
+        <Lightformer intensity={1.2} position={[5, 1, -1]} rotation-y={-Math.PI / 2} scale={[20, 1, 1]} />
+        <Lightformer intensity={1.5} position={[0, -5, 0]} rotation-x={Math.PI / 2} scale={[10, 10, 1]} />
+      </Environment>
 
       <PresentationControls
         global
@@ -489,7 +496,10 @@ export function StorySection() {
             shadows={{ type: THREE.PCFShadowMap }}
             camera={{ position: [0, 0, 10], fov: 35 }}
           >
-            <SceneContent t={t} sectionRef={sectionRef} />
+            {/* Suspense supaya kegagalan aset tidak meninggalkan area kosong */}
+            <Suspense fallback={null}>
+              <SceneContent t={t} sectionRef={sectionRef} />
+            </Suspense>
           </Canvas>
         </div>
       </div>

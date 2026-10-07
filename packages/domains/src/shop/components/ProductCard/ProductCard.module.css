@@ -9,6 +9,9 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  /* Jadikan kartu sebagai container supaya isinya bisa menyesuaikan lebar
+     kartu, bukan lebar layar. Kartu dipakai di beberapa grid berbeda. */
+  container-type: inline-size;
 }
 
 .card:hover {
@@ -129,6 +132,9 @@
 .priceRow {
   display: flex;
   align-items: baseline;
+  /* Harga + harga coret tidak selalu muat sebaris di kartu sempit (~150px),
+     jadi harga coret boleh turun ke baris berikutnya alih-alih terpotong. */
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: auto;
   margin-bottom: var(--space-3);
@@ -196,4 +202,30 @@
 .addCartBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Pada grid 2 kolom, kartu hanya selebar ~180px. Tombol "Tambah ke Keranjang"
+   butuh ~123px, sehingga baris footer meluber dan terpotong oleh
+   overflow: hidden pada .card. Di bawah ini footer ditumpuk saat kartunya
+   sempit, dan dibiarkan sejajar saat kartunya lebar. */
+@container (max-width: 230px) {
+  .card {
+    padding: var(--space-3);
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .stockBadge {
+    align-self: flex-start;
+  }
+
+  .addCartBtn {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.8rem;
+  }
 }
