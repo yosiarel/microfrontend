@@ -223,6 +223,7 @@
       "title": "Sign In",
       "subtitle": "Welcome back!",
       "googleButton": "Sign in with Google",
+      "divider": "or",
       "emailLabel": "Email",
       "passwordLabel": "Password",
       "forgotPassword": "Forgot password?",
@@ -232,6 +233,8 @@
     "register": {
       "title": "Sign Up",
       "subtitle": "Create a new account",
+      "googleButton": "Sign up with Google",
+      "divider": "or",
       "nameLabel": "Full Name",
       "emailLabel": "Email",
       "passwordLabel": "Password",

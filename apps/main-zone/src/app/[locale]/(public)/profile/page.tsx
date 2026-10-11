@@ -1,12 +1,10 @@
 'use client';
 
-import { navigateByZone } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
-
 import { useState, useEffect } from 'react';
 import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { User as UserIcon, Package, LogOut } from 'lucide-react';
+import { User as UserIcon, Package } from 'lucide-react';
 import { swal } from '@cheerfully/shared/lib/sweetalert';
 import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import { userApi } from '@cheerfully/domains/user';
@@ -17,7 +15,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const t = useTranslations('profile');
 
-  const { user, token, updateUser, logout } = useAuthStore();
+  const { user, token, updateUser } = useAuthStore();
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,16 +57,6 @@ export default function ProfilePage() {
     }
   };
 
-  const handleLogout = () => {
-    swal.confirm('Keluar Akun?', 'Apakah Anda yakin ingin keluar dari akun ini?').then((res) => {
-      if (res.isConfirmed) {
-        logout();
-        swal.toast('Berhasil keluar', 'info');
-        navigateByZone(router, `/${locale}`);
-      }
-    });
-  };
-
   return (
     <div className={styles.page}>
       <div className={styles.container}>
@@ -85,15 +73,6 @@ export default function ProfilePage() {
               <Package size={18} />
               <span>{t('orders')}</span>
             </Link>
-            <button
-              type="button"
-              className={styles.sidebarLink}
-              onClick={handleLogout}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-destructive)' }}
-            >
-              <LogOut size={18} />
-              <span>Keluar</span>
-            </button>
           </aside>
 
           {/* Main Content */}

@@ -223,6 +223,7 @@
       "title": "Masuk",
       "subtitle": "Selamat datang kembali!",
       "googleButton": "Masuk dengan Google",
+      "divider": "atau",
       "emailLabel": "Email",
       "passwordLabel": "Password",
       "forgotPassword": "Lupa password?",
@@ -232,6 +233,8 @@
     "register": {
       "title": "Daftar",
       "subtitle": "Buat akun baru",
+      "googleButton": "Daftar dengan Google",
+      "divider": "atau",
       "nameLabel": "Nama Lengkap",
       "emailLabel": "Email",
       "passwordLabel": "Password",

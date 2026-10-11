@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ZoneAwareLink as Link } from '@cheerfully/shared/components/navigation/ZoneAwareLink';
 import { useLocale, useTranslations } from 'next-intl';
-import { User as UserIcon, Package, LogOut, ExternalLink } from 'lucide-react';
+import { User as UserIcon, Package, ExternalLink } from 'lucide-react';
 import { formatCurrency, formatDate } from '@cheerfully/shared/lib/formatters';
 import { useAuthStore } from '@cheerfully/shared/state/authStore';
 import { userApi } from '@cheerfully/domains/user';
@@ -14,7 +14,7 @@ export default function OrderHistoryPage() {
   const locale = useLocale();
   const t = useTranslations('profile');
 
-  const { user, token, logout } = useAuthStore();
+  const { user, token } = useAuthStore();
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -61,15 +61,6 @@ export default function OrderHistoryPage() {
               <Package size={18} />
               <span>{t('orders')}</span>
             </Link>
-            <button
-              type="button"
-              className={styles.sidebarLink}
-              onClick={() => logout()}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-destructive)' }}
-            >
-              <LogOut size={18} />
-              <span>Keluar</span>
-            </button>
           </aside>
 
           {/* Main Content */}
