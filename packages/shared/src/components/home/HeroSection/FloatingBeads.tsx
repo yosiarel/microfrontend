@@ -2,12 +2,7 @@
 
 import styles from './HeroSection.module.css';
 
-/**
- * Decorative floating beads: CSS circles in pastel colors
- * that drift across the hero background.
- * Signature element per DESIGN.md.
- * Pure decoration, hidden from assistive tech.
- */
+// Decorative hero background beads; hidden from assistive tech.
 export function FloatingBeads() {
   const beads = [
     { size: 18, color: 'var(--color-primary)',   top: '12%', left: '8%',  delay: '0s',   dur: '7s'  },

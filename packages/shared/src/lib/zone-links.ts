@@ -1,10 +1,5 @@
-/**
- * Cross-zone link resolution (client-facing).
- *
- * Depends on `zone-routes.ts` only for the shared notion of an external URL;
- * the route table itself stays out of this module so the client bundle never
- * has a reason to pull in the rewrites generator.
- */
+// Client-side cross-zone href helpers. Kept separate from zone-routes.ts
+// so client bundles do not pull in the server rewrites generator.
 
 import { isExternalUrl } from './zone-routes';
 
@@ -22,11 +17,7 @@ export function getPublicAppOrigin(): string {
   return value ? trimTrailingSlash(value) : '';
 }
 
-/**
- * Rewrites a cross-zone link onto the public origin, so navigation never
- * depends on the zone a user happens to be on redirecting back to the main
- * zone. External links are returned untouched.
- */
+// Resolves cross-zone paths against the public origin; leaves external URLs untouched.
 export function toPublicOriginHref(href: string): string {
   if (isExternalUrl(href)) {
     return href;

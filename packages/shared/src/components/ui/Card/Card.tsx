@@ -36,8 +36,6 @@ export function Card({
   );
 }
 
-/* ── Card Sub-components ────────────────────────────── */
-
 interface CardImageProps {
   children: ReactNode;
   className?: string;
@@ -76,8 +74,6 @@ export function CardFooter({ children, className = '' }: CardFooterProps) {
     </div>
   );
 }
-
-/* ── Card Badge ─────────────────────────────────────── */
 
 type BadgeType = 'sale' | 'new' | 'outOfStock';
 

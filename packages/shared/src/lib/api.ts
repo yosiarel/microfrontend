@@ -50,9 +50,7 @@ async function request<T = unknown>(
 
     return data;
   } catch (error) {
-    // Non-blocking replacement for the alert() that used to freeze the tab on
-    // every failed request. An ApiError is an expected HTTP response, not a
-    // transport failure, so only network-level failures get logged.
+    // Log only transport failures; ApiError is an expected HTTP response.
     if (!(error instanceof ApiError)) {
       console.error(`[api] request failed: ${API_BASE_URL}${endpoint}`, error);
     }

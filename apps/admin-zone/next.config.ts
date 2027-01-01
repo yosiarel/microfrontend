@@ -7,11 +7,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@cheerfully/shared', '@cheerfully/domains'],
   assetPrefix: '/admin-zone',
   experimental: {
-    // See apps/shop-zone/next.config.ts: the main zone's `rewrites()` cannot
-    // upgrade this zone's HMR WebSocket, and the React debug channel rides on
-    // that socket, which would leave the initial RSC stream suspended forever
-    // (endless skeleton, no client requests) when the page is served via the
-    // main zone in development.
+    // Dev-only: main-zone rewrites cannot upgrade the HMR WebSocket,
+    // which would leave the RSC stream stalled if the debug channel is on.
     reactDebugChannel: false,
   },
   reactStrictMode: true,

@@ -49,9 +49,12 @@ export default function AdminDashboardPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const loadStats = useCallback(async () => {
+    const currentToken = token || useAuthStore.getState().token;
+    if (!currentToken) return;
+
     setIsRefreshing(true);
     try {
-      const data = await adminApi.getStats(token || undefined);
+      const data = await adminApi.getStats(currentToken);
       setStats(data);
     } catch {
       setStats(null);
@@ -62,8 +65,21 @@ export default function AdminDashboardPage() {
   }, [token]);
 
   useEffect(() => {
-    void loadStats();
-  }, [loadStats]);
+    const currentToken = token || useAuthStore.getState().token;
+    if (currentToken) {
+      void loadStats();
+    } else {
+      const timer = setTimeout(() => {
+        const lateToken = useAuthStore.getState().token;
+        if (lateToken) {
+          void loadStats();
+        } else {
+          setIsLoading(false);
+        }
+      }, 800);
+      return () => clearTimeout(timer);
+    }
+  }, [token, loadStats]);
 
   const statusLabels = useMemo(() => ({
     PENDING: t('statuses.pending'),

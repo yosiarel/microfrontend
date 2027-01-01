@@ -4,12 +4,6 @@ import { useTranslations } from 'next-intl';
 import { Hand, Gem, Sparkles } from 'lucide-react';
 import styles from './WhyUsSection.module.css';
 
-/**
- * Icon choices (R-04 compliance):
- * - Hand: literally represents "handmade"
- * - Gem: literally represents "quality beads/gems"
- * - Sparkles: represents "unique, one-of-a-kind" designs
- */
 const USP_ITEMS = [
   { key: 'handmade', Icon: Hand,     iconClass: 'iconHandmade' },
   { key: 'quality',  Icon: Gem,      iconClass: 'iconQuality' },

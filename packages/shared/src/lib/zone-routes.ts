@@ -1,15 +1,5 @@
-/**
- * Route ownership: which public path prefix belongs to which zone.
- *
- * This module is the single place where route literals live, and it is consumed
- * by three runtimes that have to agree:
- * - `ZoneAwareLink` / `navigateByZone` for client-side routing decisions,
- * - each zone's `proxy.ts` for route ownership validation,
- * - `apps/main-zone/next.config.ts` for the gateway rewrites.
- *
- * Zone identity and origins live in `zones.ts` instead: that file changes for
- * deployment reasons, this one changes when the product adds or moves a path.
- */
+// Single source of truth for route-to-zone ownership, shared by
+// main-zone rewrites, per-zone proxy.ts guards, and ZoneAwareLink.
 
 import { ROUTED_ZONES, ZONES, resolveZoneOrigin, type ZoneKey } from './zones';
 
@@ -30,11 +20,7 @@ export const LOCALES = ['id', 'en'] as const;
 
 export const LOCALE_PATTERN = `(${LOCALES.join('|')})`;
 
-/**
- * Ordered table: the first prefix that matches wins, so precedence is data
- * rather than the order of `if` statements. The main zone needs no entry here —
- * it is the default owner of every path not claimed by another zone.
- */
+// First matching prefix wins; unmatched paths default to main-zone.
 export const ZONE_ROUTES: ZoneRoute[] = [
   { prefix: '/shop', zone: 'shop' },
   { prefix: '/cart', zone: 'shop' },
@@ -96,10 +82,7 @@ export function getRouteZone(value: string): RouteZone {
   return match ? match.zone : 'main';
 }
 
-/**
- * Builds the main zone's `rewrites()` rules from the route table.
- * Static assets come first so they are never shadowed by application pages.
- */
+// Static assets are registered first so page rewrites cannot shadow them.
 export function buildZoneRewrites(): ZoneRewrite[] {
   const rewrites: ZoneRewrite[] = [];
 

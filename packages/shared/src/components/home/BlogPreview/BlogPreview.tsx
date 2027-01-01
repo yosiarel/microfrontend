@@ -56,7 +56,7 @@ export function BlogPreview() {
     return () => { cancelled = true; };
   }, []);
 
-  // R-38: no fabricated content, hide if empty
+  // Hide section when there are no posts.
   if (!loading && posts.length === 0) {
     return null;
   }

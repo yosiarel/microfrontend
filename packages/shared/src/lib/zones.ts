@@ -1,10 +1,4 @@
-/**
- * Zone identity and connectivity.
- *
- * Route ownership deliberately lives in `zone-routes.ts`: this file changes
- * when a zone moves or is deployed differently, that one changes when the
- * product adds or moves a path.
- */
+// Zone origins and asset prefixes; route ownership lives in zone-routes.ts.
 
 export type ZoneKey = 'main' | 'shop' | 'content' | 'admin';
 

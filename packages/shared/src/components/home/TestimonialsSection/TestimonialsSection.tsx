@@ -177,7 +177,7 @@ export function TestimonialsSection() {
     return null;
   }
 
-  // ─── MOBILE LAYOUT: flow-based, bubbles above & below title ───
+  // Mobile layout: bubbles flow above and below the title.
   if (isMobile) {
     return (
       <section className={styles.section} id="testimonials">
@@ -248,7 +248,7 @@ export function TestimonialsSection() {
     );
   }
 
-  // ─── DESKTOP LAYOUT: draggable playground ───
+  // Desktop layout: draggable playground.
   return (
     <section className={styles.section} id="testimonials">
       <div className={styles.header}>

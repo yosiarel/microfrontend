@@ -26,7 +26,6 @@ export function ImageBreakSection() {
   return (
     <section className={styles.section} ref={containerRef}>
       
-      {/* 1. LAYER BACKGROUND: BE BOLD (Top Right) */}
       <motion.div className={styles.boldTextWrap} style={{ y: textTopY }}>
         <h2 className={styles.typography}>
           <BlurText
@@ -39,7 +38,6 @@ export function ImageBreakSection() {
         </h2>
       </motion.div>
 
-      {/* 2. LAYER TENGAH: LENGAN & GELANG */}
       <motion.div className={styles.handWrap} style={{ y: handY }}>
         <Image
           src="/images/hands_bgspmb.png"
@@ -51,7 +49,6 @@ export function ImageBreakSection() {
         />
       </motion.div>
 
-      {/* 3. LAYER DEPAN: BE CHEERFULLY (Bottom Left, Menutupi lengan dengan outline) */}
       <motion.div className={styles.brandTextWrap} style={{ y: textBottomY }}>
         <h2 className={styles.typography}>
           <BlurText
